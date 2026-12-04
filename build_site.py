@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """
-GitHub Actions 上で実行：取得 → 振り返り → 学習 → 予想 → 暗号化した静的サイトを public/ に出力   v7
+GitHub Actions 上で実行：取得 → 振り返り → 学習 → 予想 → 暗号化した静的サイトを public/ に出力   v7.5
   必要な環境変数: SITE_PASSWORD
+  RUN_MODE: full（既定）/ quick（試合日のこまめな更新）
 """
 import json
 import math
@@ -13,6 +14,7 @@ from pathlib import Path
 import numpy as np
 
 import engine as E
+import improve as IM
 import learning as LRN
 import review as R
 import updater as U
@@ -59,11 +61,7 @@ def _plain(o):
 
 
 def reasons(rs):
-    out = []
-    for fk, d in rs or []:
-        name = E.FEAT_INFO.get(fk, (fk,))[0]
-        out.append({"name": name, "d": [round(float(x) * 100, 1) for x in d]})
-    return out
+    return [{"name": E.FEAT_INFO.get(fk, (fk,))[0], "d": [round(float(x) * 100, 1) for x in d]} for fk, d in rs or []]
 
 
 def stand(s):
@@ -76,6 +74,8 @@ def to_payload(snap):
     M, A, card, res = snap["model"], snap["analysis"], snap["card"], snap["res"]
     leagues = snap.get("leagues") or {}
     L = snap["learning"]
+    if not IM.RECENT:
+        IM.build_recent(res)
 
     recent = res[res["date"] >= res["date"].max() - np.timedelta64(200, "D")]
     active = set(recent["home"]) | set(recent["away"])
@@ -86,9 +86,13 @@ def to_payload(snap):
     rt = rt[rt["チーム"].isin(active)].sort_values("elo", ascending=False)
     rt["rank"] = rt.groupby("lg").cumcount() + 1
     rank = dict(zip(rt["チーム"], zip(rt["lg"], rt["rank"])))
-    ratings = [{"team": r["チーム"], "lg": r["lg"], "rank": int(r["rank"]), "att": f(r["攻撃力"], 2),
-                "def": f(r["守備力(失点倍率)"], 2), "elo": f(r["elo"], 0), "resid": f(r["resid"], 2)}
-               for _, r in rt.iterrows()]
+    ratings = []
+    for _, r in rt.iterrows():
+        st = IM.recent_stats(r["チーム"])
+        ratings.append({"team": r["チーム"], "lg": r["lg"], "rank": int(r["rank"]), "att": f(r["攻撃力"], 2),
+                        "def": f(r["守備力(失点倍率)"], 2), "elo": f(r["elo"], 0), "resid": f(r["resid"], 2),
+                        "gf5": st["gf5"], "ga5": st["ga5"], "n5": st["n5"], "gf10": st["gf10"], "ga10": st["ga10"],
+                        "rec": IM.recent_of(r["チーム"], None, 5)})
 
     def tinfo(short):
         lg, rk = rank.get(short, ("", None))
@@ -116,7 +120,11 @@ def to_payload(snap):
                  "rest_h": r.get("rest_h"), "rest_a": r.get("rest_a"), "h2h": r.get("h2h", ""), "note": r.get("note", ""),
                  "reasons": reasons(r.get("reasons")), "st_h": stand(r.get("stand_h")), "st_a": stand(r.get("stand_a")),
                  "resid_h": f(F.get("resid_h"), 2), "resid_a": f(F.get("resid_a"), 2),
-                 "susp_h": int(F.get("susp_h") or 0), "susp_a": int(F.get("susp_a") or 0)}
+                 "gform_h": f(F.get("gform_h"), 2), "gform_a": f(F.get("gform_a"), 2),
+                 "venue_h": f(F.get("venue_h"), 2), "venue_a": f(F.get("venue_a"), 2),
+                 "susp_h": int(F.get("susp_h") or 0), "susp_a": int(F.get("susp_a") or 0),
+                 "rec_h": IM.recent_of(r["hs"], r["date"], 5), "rec_a": IM.recent_of(r["as"], r["date"], 5),
+                 "gs_h": IM.recent_stats(r["hs"], r["date"]), "gs_a": IM.recent_stats(r["as"], r["date"])}
             if kind == "totoGOAL3":
                 d.update({"g_h": f(r["g_h"]), "g_a": f(r["g_a"]), "v_h": f(r.get("v_h")), "v_a": f(r.get("v_a")),
                           "m_g_h": f(r.get("m_g_h")), "m_g_a": f(r.get("m_g_a"))})
@@ -153,7 +161,8 @@ def to_payload(snap):
     s, e, n = M["test_period"]
     last = res["date"].max()
     by_month = res.assign(y=res["date"].dt.to_period("M").astype(str)).groupby("y").size()
-    return _plain({"updated": snap["updated"].isoformat(), "errors": snap["errors"], "logs": snap["logs"],
+    return _plain({"updated": snap["updated"].isoformat(), "mode": snap.get("mode", "full"),
+                   "full_at": snap.get("full_at"), "errors": snap["errors"], "logs": snap["logs"],
                    "kinds": kinds, "reviews": reviews, "learning": learning, "diverge": E.DIVERGE_FLAG,
                    "backtest": [{k: (f(v) if k != "name" else v) for k, v in b.items()} for b in M["backtest"]],
                    "by_tier": {k: {kk: f(vv) for kk, vv in v.items()} for k, v in M.get("by_tier", {}).items()},
@@ -167,19 +176,21 @@ def to_payload(snap):
 
 def check_files():
     probs = []
-    for fn in ["engine.py", "review.py", "learning.py", "updater.py", "web/index.html"]:
+    for fn in ["engine.py", "review.py", "learning.py", "updater.py", "improve.py", "should_run.py", "web/index.html"]:
         if not (ROOT / fn).exists():
             probs.append(f"{fn} がありません")
-    if getattr(U, "SNAP_VER", 0) != 5:
+    if not hasattr(U, "predict_and_save"):
         probs.append("updater.py が古い版のままです")
+    if not hasattr(IM, "recent_stats"):
+        probs.append("improve.py が古い版のままです")
     if not hasattr(E, "parse_winner_odds"):
-        probs.append("engine.py が古い版のままです")
+        probs.append("engine.py が古い版のままです（v7 が必要）")
     if not hasattr(R, "record_market"):
-        probs.append("review.py が古い版のままです")
+        probs.append("review.py が古い版のままです（v7 が必要）")
     if not hasattr(LRN, "fit_market"):
-        probs.append("learning.py が古い版のままです")
+        probs.append("learning.py が古い版のままです（v7 が必要）")
     html = (ROOT / "web" / "index.html").read_text(encoding="utf-8") if (ROOT / "web" / "index.html").exists() else ""
-    if html and "marketCard" not in html:
+    if html and "recentHtml" not in html:
         probs.append("web/index.html が古い版のままです（web フォルダの中に上書きしてください）")
     if probs:
         print("=" * 60 + "\n[ファイルの確認でエラー] 次のファイルを GitHub で差し替えてください\n" + "=" * 60)
@@ -193,8 +204,9 @@ def main():
     pw = os.environ.get("SITE_PASSWORD")
     if not pw:
         raise SystemExit("環境変数 SITE_PASSWORD が設定されていません（GitHub の Secrets に登録してください）")
+    mode = os.environ.get("RUN_MODE", "full")
     try:
-        snap = U.refresh(force_results=os.environ.get("FORCE_REFRESH") == "1", password=pw)
+        snap = U.refresh(force_results=os.environ.get("FORCE_REFRESH") == "1", password=pw, mode=mode)
     except Exception as e:
         print("=" * 60, "\n[更新処理でエラー] 以下が本当の原因です\n", "=" * 60, flush=True)
         traceback.print_exc()
@@ -212,7 +224,8 @@ def main():
             shutil.copy(src, OUT / fn)
     (OUT / ".nojekyll").write_text("")
     (OUT / "config.json").write_text(json.dumps({"repo": os.environ.get("GITHUB_REPOSITORY", "")}), encoding="utf-8")
-    print("サイト生成完了:", payload["updated"], "最新結果:", payload["res_to"], "エラー:", payload["errors"] or "なし")
+    print("サイト生成完了:", payload["updated"], f"（{payload['mode']}）", "最新結果:", payload["res_to"],
+          "エラー:", payload["errors"] or "なし")
 
 
 if __name__ == "__main__":
