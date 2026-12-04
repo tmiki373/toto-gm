@@ -86,6 +86,15 @@ main{max-width:760px;margin:0 auto;padding:10px 12px}
 .tm small{display:flex;gap:4px;align-items:center;flex-wrap:wrap;margin-top:3px;font-weight:500;font-size:.68rem;color:var(--sub)}
 .tm.r{text-align:right}.tm.r small{justify-content:flex-end}
 .gfga{font-weight:600;color:var(--fg)}
+/* 直近5試合のスコア（チップ） */
+.rc{display:flex;gap:2px;flex-wrap:wrap;margin-top:4px}
+.tm.r .rc,.rr2 .rc.r{justify-content:flex-end}
+.rc i{font-style:normal;font-size:.62rem;font-weight:700;border-radius:4px;padding:1px 4px;color:#fff;font-variant-numeric:tabular-nums;line-height:1.5;white-space:nowrap}
+.rc i em{font-style:normal;font-weight:500;opacity:.8;margin-right:1px;font-size:.56rem}
+.rc i.w{background:var(--ok)}.rc i.d{background:#64748b}.rc i.l{background:var(--ng)}
+tr.rrow td{padding:0 3px 7px}
+.rr2{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.rr2 .rc{margin-top:0}
 .picks{display:flex;gap:4px;justify-content:center}
 .pk{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-weight:800;color:#fff;font-size:.95rem}
 .score{font-size:1.35rem;font-weight:800;text-align:center;line-height:1.1}
@@ -118,7 +127,6 @@ main{max-width:760px;margin:0 auto;padding:10px 12px}
 .fix{margin-top:8px;background:var(--accbg);border-radius:10px;padding:8px 10px;font-size:.74rem;line-height:1.6}
 .fix b{color:var(--acc)}
 .tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
-/* 直近の試合 */
 .rec{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 .rec h4{margin:0 0 3px;font-size:.72rem;color:var(--sub);font-weight:600}
 .rec ul{list-style:none;margin:0;padding:0}
@@ -151,8 +159,6 @@ table.t th{font-size:.68rem;color:var(--sub);font-weight:600;text-align:right;pa
 table.t td{padding:7px 4px;border-bottom:1px solid var(--line);text-align:right}
 table.t th:first-child,table.t td:first-child{text-align:left}
 tr.best td{font-weight:800;color:var(--acc)}
-.mini{height:6px;border-radius:3px;background:var(--bg2);overflow:hidden;min-width:30px}
-.mini i{display:block;height:100%;border-radius:3px}
 .cal{display:grid;grid-template-columns:70px 1fr 48px;gap:6px 8px;align-items:center;font-size:.75rem}
 .calbar{position:relative;height:16px;background:var(--bg2);border-radius:5px}
 .calbar i{position:absolute;top:0;bottom:0;left:0;background:var(--acc);opacity:.35;border-radius:5px}
@@ -184,7 +190,6 @@ pre.log{white-space:pre-wrap;font-size:.7rem;color:var(--sub);max-height:260px;o
 tr.tr-x td{padding:0 4px 8px;border-bottom:1px solid var(--line)}
 .trec{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-start}
 .trec span{font-size:.66rem;background:var(--bg2);border-radius:5px;padding:1px 5px}
-/* 購入 */
 .btable{width:100%;border-collapse:separate;border-spacing:0 5px;font-size:.8rem}
 .btable td{padding:2px 3px;vertical-align:middle}
 .btable .t{max-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -345,7 +350,6 @@ $("#pw").onkeydown = e => { if (e.key === "Enter") $("#go").click(); };
 const saved = localStorage.getItem("toto_pw");
 if (saved) start(saved).catch(() => localStorage.removeItem("toto_pw"));
 $("#reload").onclick = () => PW && load(PW).then(c => toast(c ? "最新データに更新しました" : "すでに最新です")).catch(() => toast("読み込めませんでした"));
-// 開いている間は5分ごと、画面に戻ったときにも新しいデータを確認
 setInterval(() => { if (PW && !document.hidden) load(PW, true).catch(() => {}); }, 5 * 60 * 1000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden && PW) load(PW, true).catch(() => {}); });
 
@@ -425,8 +429,16 @@ function standText(st) {
   if (!st || !st.n) return "-";
   return `${st.rank}位/${st.n}` + (st.prog >= .5 ? (st.stake ? "・懸かっている" : "・消化試合") : "");
 }
-// 直近の得点・失点
 const gsText = g => g && g.n5 ? `直近${g.n5}: 得${g.gf5} 失${g.ga5}` : "";
+// 直近5試合のスコア（自チームの得点-失点、左が最新）
+function recChips(rec, right) {
+  if (!rec || !rec.length) return "";
+  return `<div class="rc${right ? " r" : ""}">` + rec.map(x => {
+    const c = x.gf > x.ga ? "w" : x.gf < x.ga ? "l" : "d";
+    return `<i class="${c}" title="${x.d} ${x.ha === "H" ? "ホーム" : "アウェイ"} vs ${esc(x.opp)}"><em>${x.ha}</em>${x.gf}-${x.ga}</i>`;
+  }).join("") + `</div>`;
+}
+const REC_NOTE = "色付きの数字＝直近5試合のスコア（自チームの得点-失点、左が最新、H=ホーム・A=アウェイ、緑=勝ち・灰=引き分け・赤=負け）";
 function recentHtml(r) {
   const col = (name, rec, g) => {
     const li = (rec || []).map(x => { const c = x.gf > x.ga ? "w" : x.gf < x.ga ? "l" : "d";
@@ -553,8 +565,9 @@ function adviceCard(K, slots, T) {
     }
     if (val.length) why += `。${val.map(lab).join("・")}は投票率より予想が高く妙味あり`;
     if (!isG && (s.r.susp_h || s.r.susp_a)) why += `。出場停止 ${s.r.home}${s.r.susp_h}人・${s.r.away}${s.r.susp_a}人`;
-    if (!isG && s.r.gs_h && s.r.gs_a && s.r.gs_h.n5 && s.r.gs_a.n5)
-      why += `。直近5試合 ${s.r.home} 得${s.r.gs_h.gf5}失${s.r.gs_h.ga5}・${s.r.away} 得${s.r.gs_a.gf5}失${s.r.gs_a.ga5}`;
+    const rs = rec => (rec || []).map(x => `${x.gf}-${x.ga}`).join(" ");
+    if (!isG && s.r.rec_h && s.r.rec_a && s.r.rec_h.length && s.r.rec_a.length)
+      why += `。直近5試合 ${s.r.home}［${rs(s.r.rec_h)}］・${s.r.away}［${rs(s.r.rec_a)}］`;
     return {i, s, sel, cov, type, why, risk: sel.length === 1 && sel.length < p.length ? 1 - cov : 0};
   });
   const singles = items.filter(x => x.sel.length === 1 && x.sel.length < x.s.p.length);
@@ -620,7 +633,7 @@ function predView(K, slots, T) {
       const id = K.kind + r.no, op = S.expand || open.has(id);
       h += `<div class="card m ${op ? "open" : ""}" data-id="${id}">
         <div class="mh"><span class="no">${r.no}</span>${r.date}(${r.dow}) ${r.time}${r.m_g_h ? `<span class="badge b-mk">市場あり</span>` : ""}<span class="chev">▼</span></div>
-        <div class="vs"><div class="tm">${esc(r.home)}<small>${tinfo(r.ti_h)} <span class="gfga">${gsText(r.gs_h)}</span></small></div><div style="color:var(--sub);font-size:.75rem">vs</div><div class="tm r">${esc(r.away)}<small><span class="gfga">${gsText(r.gs_a)}</span> ${tinfo(r.ti_a)}</small></div></div>`;
+        <div class="vs"><div class="tm">${esc(r.home)}<small>${tinfo(r.ti_h)} <span class="gfga">${gsText(r.gs_h)}</span></small>${recChips(r.rec_h)}</div><div style="color:var(--sub);font-size:.75rem">vs</div><div class="tm r">${esc(r.away)}<small><span class="gfga">${gsText(r.gs_a)}</span> ${tinfo(r.ti_a)}</small>${recChips(r.rec_a, true)}</div></div>`;
       [[r.g_h, r.v_h, r.m_g_h, "ホーム"], [r.g_a, r.v_a, r.m_g_a, "アウェイ"]].forEach(([g, v, m, side], j) => {
         const sel = T.picks[2 * i + j];
         h += `<div class="side"><span>${side}の得点</span><span class="picks">${sel.map(k => `<span class="pk" style="background:${C4[k]};width:26px;height:24px;font-size:.8rem">${k === 3 ? "3+" : k}</span>`).join("")}</span></div>`
@@ -629,6 +642,7 @@ function predView(K, slots, T) {
       });
       h += (r.note ? `<div class="note">${r.note}</div>` : "") + `<div class="more">${details(r)}</div></div>`;
     });
+    h += `<p class="foot" style="text-align:left">${REC_NOTE}。カードをタップで詳細。</p>`;
   } else {
     K.rows.forEach((r, i) => {
       const id = K.kind + r.no, op = S.expand || open.has(id), sel = T.picks[i];
@@ -637,9 +651,9 @@ function predView(K, slots, T) {
       h += `<div class="card m ${op ? "open" : ""}" data-id="${id}">
         <div class="mh"><span class="no">${r.no}</span>${r.date}(${r.dow}) ${r.time}${badges(r)}<span class="chev">▼</span></div>
         <div class="vs">
-          <div class="tm">${esc(r.home)}<small>${tinfo(r.ti_h)} ${formHtml(r.form_h)}</small><small class="gfga">${gsText(r.gs_h)}</small></div>
+          <div class="tm">${esc(r.home)}<small>${tinfo(r.ti_h)} ${formHtml(r.form_h)}</small><small class="gfga">${gsText(r.gs_h)}</small>${recChips(r.rec_h)}</div>
           <div class="picks">${OUT3.map((o, k) => sel.includes(k) ? `<span class="pk" style="background:${pickColor(o)}">${o}</span>` : "").join("")}</div>
-          <div class="tm r">${esc(r.away)}<small>${formHtml(r.form_a)} ${tinfo(r.ti_a)}</small><small class="gfga">${gsText(r.gs_a)}</small></div>
+          <div class="tm r">${esc(r.away)}<small>${formHtml(r.form_a)} ${tinfo(r.ti_a)}</small><small class="gfga">${gsText(r.gs_a)}</small>${recChips(r.rec_a, true)}</div>
         </div>
         ${bar(r.p, ["ホーム","分","アウェイ"], C3)}${vbar(r.v, C3)}${mbar(r.m, C3)}
         <div class="legend3 num">${legend}</div>
@@ -648,9 +662,18 @@ function predView(K, slots, T) {
         <div class="more">${details(r)}</div>
       </div>`;
     });
-    h += `<p class="foot" style="text-align:left">太い帯＝最終予想、薄い細帯＝投票率、点線の細帯＝市場（WINNERのオッズ）。「直近5: 得○ 失○」＝直近5試合の得点・失点の合計（全大会）。カードをタップで直近の試合結果などの詳細。</p>`;
+    h += `<p class="foot" style="text-align:left">${REC_NOTE}。太い帯＝最終予想、薄い細帯＝投票率、点線の細帯＝市場（WINNERのオッズ）。カードをタップで日付・対戦相手などの詳細。</p>`;
   }
   return h;
+}
+// 試合の下に両チーム（GOAL3は該当チーム）の直近5試合のスコアを出す行
+function recRow(K, s, cols) {
+  if (K.kind === "totoGOAL3") {
+    const home = s.key.endsWith("H");
+    return `<tr class="rrow"><td></td><td colspan="${cols}">${recChips(home ? s.r.rec_h : s.r.rec_a)}</td></tr>`;
+  }
+  if (!(s.r.rec_h && s.r.rec_h.length) && !(s.r.rec_a && s.r.rec_a.length)) return "";
+  return `<tr class="rrow"><td></td><td colspan="${cols}"><div class="rr2">${recChips(s.r.rec_h)}${recChips(s.r.rec_a, true)}</div></td></tr>`;
 }
 function sheetView(K, slots, T) {
   const isG = K.kind === "totoGOAL3", labs = isG ? ["0","1","2","3+"] : OUT3;
@@ -660,9 +683,10 @@ function sheetView(K, slots, T) {
                      : `${esc(s.r.home)}<span style="color:var(--sub)"> - </span>${esc(s.r.away)}`;
     h += `<tr><td style="font-weight:800;width:30px">${isG ? s.key : s.r.no}</td><td class="t">${name}</td>` +
       s.p.map((p, k) => { const on = T.picks[i].includes(k), col = isG ? C4[k] : C3[k];
-        return `<td style="width:44px"><div class="cell ${on ? "sel" : ""}" style="${on ? `background:${col}` : `background:color-mix(in srgb, ${col} ${Math.round(p * 40)}%, transparent)`}">${labs[k]}<small>${pct(p)}</small></div></td>`; }).join("") + `</tr>`;
+        return `<td style="width:44px"><div class="cell ${on ? "sel" : ""}" style="${on ? `background:${col}` : `background:color-mix(in srgb, ${col} ${Math.round(p * 40)}%, transparent)`}">${labs[k]}<small>${pct(p)}</small></div></td>`; }).join("") + `</tr>`
+      + recRow(K, s, labs.length + 1);
   });
-  return h + `</table><p class="desc" style="margin-top:8px">塗りつぶし＝買う選択肢。薄い色ほど可能性が低い（数字は最終予想の確率）。</p></div>`;
+  return h + `</table><p class="desc" style="margin-top:8px">塗りつぶし＝買う選択肢。薄い色ほど可能性が低い（数字は最終予想の確率）。${isG ? "" : "下の行の左がホーム、右がアウェイの"}${REC_NOTE}。</p></div>`;
 }
 
 // ================= 購入の記録と当たり外れの判定 =================
@@ -819,11 +843,12 @@ function buyView() {
   const units = DRAFT.picks.reduce((c, p) => c * p.length, 1), ok = DRAFT.picks.every(p => p.length), dl = left(K.deadline);
   let h = `<div class="ktabs">` + D.kinds.map((k, i) => `<button class="${i === S.kind ? "on" : ""}" data-k="${i}">${k.kind.replace("mini toto-", "mini ")}</button>`).join("") + `</div>`;
   h += `<div class="card"><h3>第${K.round}回 ${esc(K.kind)} の購入を記録</h3>
-    <p class="desc">買う（買った）選択肢をタップします（ダブル・トリプルは複数タップ）。入力するとすぐに下に評価が出ます。ボタンの小さい数字は予想確率。${dl && dl.cls === "over" ? "<b>この回の販売は締め切られています。</b>" : ""}</p>
+    <p class="desc">買う（買った）選択肢をタップします（ダブル・トリプルは複数タップ）。入力するとすぐに下に評価が出ます。ボタンの小さい数字は予想確率。各試合の下は${K.kind === "totoGOAL3" ? "" : "左がホーム、右がアウェイの"}${REC_NOTE}。${dl && dl.cls === "over" ? "<b>この回の販売は締め切られています。</b>" : ""}</p>
     <table class="btable">` + slots.map((s, i) => {
       const nm = K.kind === "totoGOAL3" ? `${esc(s.key.endsWith("H") ? s.r.home : s.r.away)} <span style="color:var(--sub);font-size:.68rem">${s.key.endsWith("H") ? "H" : "A"}</span>` : `${esc(s.r.home)}<span style="color:var(--sub)"> - </span>${esc(s.r.away)}`;
       return `<tr><td style="font-weight:800;width:30px">${esc(s.key)}</td><td class="t">${nm}</td>` + labs.map((l, k) => { const on = DRAFT.picks[i].includes(k);
-        return `<td style="width:44px"><button class="bt ${on ? "on" : ""}" data-s="${i}" data-o="${k}" style="${on ? `background:${colOf(K.kind, k)}` : ""}">${l}<small>${pct(s.p[k])}</small></button></td>`; }).join("") + `</tr>`;
+        return `<td style="width:44px"><button class="bt ${on ? "on" : ""}" data-s="${i}" data-o="${k}" style="${on ? `background:${colOf(K.kind, k)}` : ""}">${l}<small>${pct(s.p[k])}</small></button></td>`; }).join("") + `</tr>`
+        + recRow(K, s, labs.length + 1);
     }).join("") + `</table><div class="bsum"><span>${ok ? `<b>${units}口</b>・${(units * 100).toLocaleString()}円` : `未選択 ${DRAFT.picks.filter(p => !p.length).length}${K.kind === "totoGOAL3" ? "枠" : "試合"}`}</span></div>`;
   DRAFT_EVAL = null;
   if (ok) { DRAFT_EVAL = evalTicket(K.kind, DRAFT.picks, slots.map(s => s.p), slots.map(s => s.v || null), slots.map(s => s.m || null), slots.map(s => slotName(K, s)), slots.map(s => s.key));
@@ -960,18 +985,18 @@ function teamsView() {
   let rows = D.ratings.filter(r => (S.lg === "all" || r.lg === S.lg) && (!q || r.team.includes(q)));
   const key = {elo: r => -r.elo, gf: r => -(r.gf5 ?? 0), ga: r => (r.ga5 ?? 99), diff: r => -((r.gf5 ?? 0) - (r.ga5 ?? 0))}[sort];
   rows = [...rows].sort((a, b) => key(a) - key(b));
-  let h = `<div class="card"><h3>チーム一覧</h3><p class="desc">Elo＝総合的な強さ。得点・失点＝直近5試合の合計（全大会）、平均＝直近10試合の1試合平均。ずれ＝最近『予想より何勝点多く取っているか』。チーム名をタップで直近5試合の結果。</p>
+  let h = `<div class="card"><h3>チーム一覧</h3><p class="desc">Elo＝総合的な強さ。得点・失点＝直近5試合の合計（全大会）、平均＝直近10試合の1試合平均。チーム名の下は${REC_NOTE}。チーム名をタップで日付・対戦相手つきの一覧。</p>
     <div class="chips" id="lgchips">${lgs.map(l => `<button data-lg="${l}" class="${S.lg === l ? "on" : ""}">${l === "all" ? "すべて" : l}</button>`).join("")}</div>
     <div class="chips" id="tsort">${[["elo","強さ順"],["gf","得点が多い順"],["ga","失点が少ない順"],["diff","得失点差順"]].map(([k, t]) => `<button data-s="${k}" class="${sort === k ? "on" : ""}">${t}</button>`).join("")}</div>
     <input class="search" id="q" placeholder="チーム名で検索" value="${esc(S.q)}">
-    <table class="t num"><tr><th>#</th><th style="text-align:left">チーム</th><th>Elo</th><th>得点<br>直近5</th><th>失点<br>直近5</th><th>平均<br>得-失</th><th>ずれ</th></tr>`;
+    <table class="t num"><tr><th>#</th><th style="text-align:left">チーム・直近5試合</th><th>Elo</th><th>得点<br>直近5</th><th>失点<br>直近5</th><th>平均<br>得-失</th></tr>`;
   rows.forEach(r => {
     const op = open.has("team" + r.team);
-    h += `<tr data-team="${esc(r.team)}" style="cursor:pointer"><td style="color:var(--sub)">${S.lg === "all" ? r.lg + "-" : ""}${r.rank}</td><td style="text-align:left;font-weight:700">${esc(r.team)}</td><td>${r.elo}</td>
+    h += `<tr data-team="${esc(r.team)}" style="cursor:pointer"><td style="color:var(--sub)">${S.lg === "all" ? r.lg + "-" : ""}${r.rank}</td>
+      <td style="text-align:left;font-weight:700">${esc(r.team)}${recChips(r.rec)}</td><td>${r.elo}</td>
       <td style="color:var(--ok);font-weight:700">${r.gf5 ?? "-"}</td><td style="color:var(--ng);font-weight:700">${r.ga5 ?? "-"}</td>
-      <td>${r.gf10 != null ? `${r.gf10.toFixed(1)}-${r.ga10.toFixed(1)}` : "-"}</td>
-      <td style="color:${(r.resid || 0) > .2 ? "var(--ok)" : (r.resid || 0) < -.2 ? "var(--ng)" : "inherit"}">${r.resid != null ? sgn(r.resid) : "-"}</td></tr>`;
-    if (op) h += `<tr class="tr-x"><td></td><td colspan="6" style="text-align:left"><div class="trec">${(r.rec || []).map(x => `<span>${x.d} ${x.ha} ${esc(x.opp)} <b class="${x.gf > x.ga ? "w" : x.gf < x.ga ? "l" : "d"}">${x.gf}-${x.ga}</b></span>`).join("") || "記録なし"}</div></td></tr>`;
+      <td>${r.gf10 != null ? `${r.gf10.toFixed(1)}-${r.ga10.toFixed(1)}` : "-"}</td></tr>`;
+    if (op) h += `<tr class="tr-x"><td></td><td colspan="5" style="text-align:left"><div class="trec">${(r.rec || []).map(x => `<span>${x.d} ${x.ha} ${esc(x.opp)} <b class="${x.gf > x.ga ? "w" : x.gf < x.ga ? "l" : "d"}">${x.gf}-${x.ga}</b></span>`).join("") || "記録なし"}</div></td></tr>`;
   });
   return h + `</table>${rows.length ? "" : `<p class="desc">該当なし</p>`}</div>`;
 }
