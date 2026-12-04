@@ -29,7 +29,6 @@ body{font:15px/1.5 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans J
   padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 button{font:inherit;color:inherit;cursor:pointer}
 .num{font-variant-numeric:tabular-nums}
-
 .top{position:sticky;top:0;z-index:20;background:rgba(15,23,42,.92);backdrop-filter:blur(10px);color:#fff;
   padding:calc(10px + env(safe-area-inset-top)) 14px 10px;display:flex;align-items:center;gap:10px}
 .top .logo{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#3b82f6,#06b6d4);display:grid;place-items:center;font-size:17px}
@@ -38,12 +37,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .top .sp{flex:1}
 .ibtn{width:36px;height:36px;border-radius:10px;border:0;background:rgba(255,255,255,.1);display:grid;place-items:center;color:#fff;text-decoration:none}
 .fresh{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px;vertical-align:1px}
-
 main{max-width:760px;margin:0 auto;padding:10px 12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:14px;margin:10px 0}
 .warn{display:flex;gap:8px;background:#fff7ed;color:#9a3412;border:1px solid #fed7aa;border-radius:12px;padding:9px 11px;font-size:.8rem;margin:8px 0}
 @media(prefers-color-scheme:dark){.warn{background:#2a1a0e;color:#fdba74;border-color:#7c2d12}}
-
 .hero{background:linear-gradient(140deg,#1e3a8a,#2563eb 55%,#0891b2);color:#fff;border:0}
 .hero.rv{background:linear-gradient(140deg,#312e81,#6d28d9 60%,#a21caf)}
 .hero .ttl{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
@@ -58,7 +55,6 @@ main{max-width:760px;margin:0 auto;padding:10px 12px}
 .row{display:flex;gap:8px;align-items:center}
 .hbtn{flex:1;border:0;border-radius:10px;padding:9px 4px;background:rgba(255,255,255,.95);color:#1e3a8a;font-weight:700;font-size:.82rem}
 .hbtn.ghost{background:rgba(255,255,255,.14);color:#fff}
-
 .tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px;background:rgba(0,0,0,.2);border-radius:12px;padding:8px}
 .tc{background:rgba(255,255,255,.1);border-radius:9px;padding:4px 2px 6px;text-align:center}
 .tc span{display:block;font-size:.64rem;opacity:.8;margin-bottom:2px}
@@ -67,18 +63,15 @@ main{max-width:760px;margin:0 auto;padding:10px 12px}
 .tc.multi{background:rgba(250,204,21,.2);box-shadow:inset 0 0 0 1.5px rgba(250,204,21,.75)}
 .tleg{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:.68rem;opacity:.9;margin-top:6px}
 .tleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:3px;vertical-align:-1px}
-
 .ctl{display:grid;gap:10px}
 .ctl label{font-size:.72rem;color:var(--sub);display:block;margin-bottom:4px}
 .seg{display:flex;background:var(--bg2);border-radius:11px;padding:3px;gap:3px}
 .seg button{flex:1;border:0;background:transparent;padding:7px 4px;border-radius:9px;font-size:.8rem;color:var(--sub);white-space:nowrap}
 .seg button.on{background:var(--card);color:var(--fg);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.12)}
-
 .ktabs{position:sticky;top:calc(56px + env(safe-area-inset-top));z-index:15;background:var(--bg);padding:8px 0 4px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
 .ktabs::-webkit-scrollbar{display:none}
 .ktabs button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-size:.82rem}
 .ktabs button.on{background:var(--fg);color:var(--bg);border-color:var(--fg);font-weight:700}
-
 .m{padding:12px 14px}
 .m.hit{border-left:4px solid var(--ok)}.m.miss{border-left:4px solid var(--ng)}.m.wait{border-left:4px solid var(--line)}
 .mh{display:flex;align-items:center;gap:6px;font-size:.72rem;color:var(--sub);flex-wrap:wrap}
@@ -92,6 +85,7 @@ main{max-width:760px;margin:0 auto;padding:10px 12px}
 .tm{font-weight:700;font-size:.88rem;line-height:1.25;overflow-wrap:anywhere}
 .tm small{display:flex;gap:4px;align-items:center;flex-wrap:wrap;margin-top:3px;font-weight:500;font-size:.68rem;color:var(--sub)}
 .tm.r{text-align:right}.tm.r small{justify-content:flex-end}
+.gfga{font-weight:600;color:var(--fg)}
 .picks{display:flex;gap:4px;justify-content:center}
 .pk{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-weight:800;color:#fff;font-size:.95rem}
 .score{font-size:1.35rem;font-weight:800;text-align:center;line-height:1.1}
@@ -124,30 +118,32 @@ main{max-width:760px;margin:0 auto;padding:10px 12px}
 .fix{margin-top:8px;background:var(--accbg);border-radius:10px;padding:8px 10px;font-size:.74rem;line-height:1.6}
 .fix b{color:var(--acc)}
 .tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
-
+/* 直近の試合 */
+.rec{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.rec h4{margin:0 0 3px;font-size:.72rem;color:var(--sub);font-weight:600}
+.rec ul{list-style:none;margin:0;padding:0}
+.rec li{display:grid;grid-template-columns:34px 14px 1fr auto;gap:3px;font-size:.72rem;padding:2px 0;border-bottom:1px dotted var(--line);align-items:center}
+.rec li b{font-variant-numeric:tabular-nums}
+.rec .w,.trec .w{color:var(--ok)}.rec .l,.trec .l{color:var(--ng)}.rec .d,.trec .d{color:var(--sub)}
+.rec .tot{font-size:.7rem;margin-top:3px;color:var(--fg)}
 .adv .advsum{font-size:.82rem;line-height:1.7;margin:4px 0 8px}
 .advlist{list-style:none;margin:0;padding:0}
 .advlist li{display:grid;grid-template-columns:28px 1fr;gap:6px;padding:8px 0;border-top:1px solid var(--line);font-size:.82rem;line-height:1.5}
 .advno{width:26px;height:22px;border-radius:7px;background:var(--bg2);font-weight:800;display:grid;place-items:center;font-size:.72rem}
 .advpk{color:var(--acc);font-size:.95rem}
 .advlist small{color:var(--sub);font-size:.74rem}
-
-.lesson h3{display:flex;align-items:center;gap:6px}
 .step{display:grid;grid-template-columns:26px 1fr;gap:8px;padding:9px 0;border-top:1px solid var(--line);font-size:.8rem;line-height:1.55}
 .step:first-of-type{border-top:0}
 .sn{width:24px;height:24px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.75rem}
 .chk{background:var(--bg2);border-radius:9px;padding:7px 9px;margin:5px 0;font-size:.76rem}
-.chk b{display:block}
-.chk span{display:block;color:var(--sub)}
+.chk b{display:block}.chk span{display:block;color:var(--sub)}
 .chk em{display:block;font-style:normal;font-weight:700;color:var(--acc);margin-top:2px}
-
 .sheet{width:100%;border-collapse:separate;border-spacing:0 4px;font-size:.8rem}
 .sheet td{padding:4px 3px}
 .sheet .t{max-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cell{width:38px;height:30px;border-radius:8px;display:grid;place-items:center;font-weight:800;font-size:.85rem;margin:auto;border:1.5px solid var(--line);color:var(--sub);position:relative}
 .cell.sel{color:#fff;border-color:transparent}
 .cell small{position:absolute;bottom:-1px;font-size:.52rem;font-weight:600;opacity:.85}
-
 h3{font-size:.95rem;margin:0 0 4px}
 .desc{font-size:.74rem;color:var(--sub);margin:0 0 10px}
 table.t{width:100%;border-collapse:collapse;font-size:.8rem}
@@ -155,7 +151,7 @@ table.t th{font-size:.68rem;color:var(--sub);font-weight:600;text-align:right;pa
 table.t td{padding:7px 4px;border-bottom:1px solid var(--line);text-align:right}
 table.t th:first-child,table.t td:first-child{text-align:left}
 tr.best td{font-weight:800;color:var(--acc)}
-.mini{height:6px;border-radius:3px;background:var(--bg2);overflow:hidden;min-width:44px}
+.mini{height:6px;border-radius:3px;background:var(--bg2);overflow:hidden;min-width:30px}
 .mini i{display:block;height:100%;border-radius:3px}
 .cal{display:grid;grid-template-columns:70px 1fr 48px;gap:6px 8px;align-items:center;font-size:.75rem}
 .calbar{position:relative;height:16px;background:var(--bg2);border-radius:5px}
@@ -185,13 +181,16 @@ input.search{width:100%;padding:9px 12px;border:1px solid var(--line);border-rad
 .track div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:.58rem;color:var(--sub);height:100%}
 .track i{display:block;width:100%;border-radius:4px 4px 0 0;background:var(--acc)}
 pre.log{white-space:pre-wrap;font-size:.7rem;color:var(--sub);max-height:260px;overflow:auto}
-
-/* ---------- 購入記録 ---------- */
+tr.tr-x td{padding:0 4px 8px;border-bottom:1px solid var(--line)}
+.trec{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-start}
+.trec span{font-size:.66rem;background:var(--bg2);border-radius:5px;padding:1px 5px}
+/* 購入 */
 .btable{width:100%;border-collapse:separate;border-spacing:0 5px;font-size:.8rem}
 .btable td{padding:2px 3px;vertical-align:middle}
 .btable .t{max-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.bt{width:40px;height:34px;border-radius:9px;border:1.5px solid var(--line);background:var(--card);font-weight:800;color:var(--sub)}
+.bt{width:40px;height:34px;border-radius:9px;border:1.5px solid var(--line);background:var(--card);font-weight:800;color:var(--sub);position:relative}
 .bt.on{color:#fff;border-color:transparent}
+.bt small{position:absolute;left:0;right:0;bottom:-1px;font-size:.5rem;font-weight:600;opacity:.8}
 .bsum{display:flex;justify-content:space-between;align-items:center;margin:8px 0;font-size:.88rem}
 .brow{display:flex;gap:6px;flex-wrap:wrap}
 .brow button{flex:1;min-width:30%;padding:10px 6px;border-radius:10px;border:0;background:var(--bg2);font-weight:700;font-size:.8rem}
@@ -209,15 +208,31 @@ input.memo{width:100%;padding:9px 11px;border:1px solid var(--line);border-radiu
 .tk:first-of-type{border-top:0;padding-top:0}
 .tkh{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;font-size:.8rem}
 .tkf{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:.74rem;color:var(--sub)}
-input.pay{width:110px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg2);color:var(--fg)}
 .lnk{border:0;background:none;color:var(--sub);font-size:.72rem;text-decoration:underline;padding:2px}
-
+.ev{border:1px solid var(--line);border-radius:12px;padding:11px;margin-top:10px}
+.evh{display:flex;align-items:center;gap:10px}
+.gr{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:1.5rem;font-weight:900;color:#fff;flex:0 0 auto}
+.gA{background:var(--ok)}.gB{background:#0891b2}.gC{background:var(--g2)}.gD{background:var(--ng)}
+.evh b{font-size:.92rem;display:block}
+.evh span{font-size:.74rem;color:var(--sub)}
+.evg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}
+.evg div{background:var(--bg2);border-radius:10px;padding:7px 8px}
+.evg b{display:block;font-size:.92rem}
+.evg span{font-size:.64rem;color:var(--sub)}
+.evl{list-style:none;margin:6px 0 0;padding:0}
+.evl li{font-size:.78rem;line-height:1.55;padding:6px 0;border-top:1px dashed var(--line);display:grid;grid-template-columns:auto 1fr;gap:6px}
+.evl li:first-child{border-top:0}
+.evl em{font-style:normal;font-size:.64rem;font-weight:700;border-radius:5px;padding:1px 5px;height:fit-content;white-space:nowrap}
+.e-ng{background:#fee2e2;color:#991b1b}.e-ok{background:#dcfce7;color:#166534}.e-tip{background:#dbeafe;color:#1e40af}.e-mk{background:#cffafe;color:#155e75}
+@media(prefers-color-scheme:dark){.e-ng{background:#3b1414;color:#fca5a5}.e-ok{background:#14321f;color:#86efac}.e-tip{background:#1e2b4a;color:#93c5fd}.e-mk{background:#0e3440;color:#67e8f9}}
+.evb{display:flex;gap:6px;margin-top:8px}
+.evb button{flex:1;padding:8px;border-radius:9px;border:0;background:var(--accbg);color:var(--acc);font-weight:700;font-size:.76rem}
+details.evd summary{font-size:.74rem;color:var(--acc);cursor:pointer;margin-top:4px}
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line);
   display:flex;padding:6px 2px calc(6px + env(safe-area-inset-bottom))}
 .nav button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:.6rem;color:var(--sub);padding:4px 0;white-space:nowrap}
 .nav button svg{width:22px;height:22px}
 .nav button.on{color:var(--acc);font-weight:700}
-
 .mask{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:40;display:none}
 .drawer{position:fixed;left:0;right:0;bottom:0;z-index:41;background:var(--card);border-radius:20px 20px 0 0;
   padding:8px 18px calc(20px + env(safe-area-inset-bottom));transform:translateY(105%);visibility:hidden;transition:transform .25s,visibility .25s;max-width:760px;margin:auto}
@@ -234,7 +249,6 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 .toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--fg);color:var(--bg);
   padding:8px 16px;border-radius:999px;font-size:.82rem;z-index:50;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.show{opacity:1}
-
 #login{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(160deg,#0f172a,#1e3a8a)}
 #login .box{width:100%;max-width:340px;color:#fff;text-align:center}
 #login .logo{width:64px;height:64px;border-radius:18px;margin:0 auto 14px;background:linear-gradient(135deg,#3b82f6,#06b6d4);display:grid;place-items:center;font-size:34px}
@@ -262,8 +276,8 @@ input[type=range]{width:100%;accent-color:var(--acc)}
     <div class="logo">⚽</div>
     <div><h1>toto予想</h1><small id="upd"></small></div>
     <div class="sp"></div>
-    <a class="ibtn" id="refresh" target="_blank" title="今すぐ更新" aria-label="今すぐ更新">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></a>
+    <button class="ibtn" id="reload" title="最新データを読み込む" aria-label="最新データを読み込む">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></button>
     <button class="ibtn" id="openSet" aria-label="設定">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></button>
   </div>
@@ -286,6 +300,7 @@ input[type=range]{width:100%;accent-color:var(--acc)}
   <div class="field"><label>的中率重視 ←→ 配当妙味重視 <b id="aval"></b></label><input id="alpha" type="range" min="0" max="1" step="0.1"></div>
   <div class="field switch">詳細を最初から開く<input id="expand" type="checkbox"></div>
   <div class="field switch">モデル別の確率を表示<input id="detail" type="checkbox"></div>
+  <a class="btn sub" id="runNow" target="_blank" style="display:block;text-align:center;text-decoration:none;margin-bottom:8px">今すぐ更新を実行（GitHub）</a>
   <button class="btn sub" id="logout">ログアウト</button>
   <div style="height:8px"></div>
   <button class="btn" id="closeSet">閉じる</button>
@@ -296,7 +311,7 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 const $ = s => document.querySelector(s);
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-let D = null, COPY_TEXT = "";
+let D = null, COPY_TEXT = "", PW = null;
 const S = Object.assign({view:"pred", kind:0, rkind:0, budget:1000, alpha:0, detail:false, expand:false, lg:"all", q:"", missOnly:false},
   JSON.parse(localStorage.getItem("toto_state") || "{}"));
 const save = () => localStorage.setItem("toto_state", JSON.stringify(S));
@@ -308,20 +323,31 @@ async function decrypt(enc, pw) {
     base, {name:"AES-GCM", length:256}, false, ["decrypt"]);
   return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM", iv:b64(enc.iv)}, key, b64(enc.ct))));
 }
-async function start(pw) {
+async function load(pw, quiet) {
   const enc = await (await fetch("data.json?t=" + Date.now(), {cache:"no-store"})).json();
-  D = await decrypt(enc, pw);
+  const nd = await decrypt(enc, pw);
+  const changed = !D || nd.updated !== D.updated;
+  D = nd; PW = pw;
+  if (changed) render();
+  if (quiet && changed) toast("最新データに更新しました");
+  return changed;
+}
+async function start(pw) {
+  await load(pw);
   if ($("#remember").checked) localStorage.setItem("toto_pw", pw);
   $("#login").hidden = true; $("#app").hidden = false;
   fetch("config.json", {cache:"no-store"}).then(r => r.json()).then(c => {
-    if (c.repo) $("#refresh").href = `https://github.com/${c.repo}/actions/workflows/update.yml`; }).catch(() => {});
-  render();
+    if (c.repo) $("#runNow").href = `https://github.com/${c.repo}/actions/workflows/update.yml`; }).catch(() => {});
 }
 $("#go").onclick = () => { $("#lerr").textContent = "確認中…";
   start($("#pw").value).catch(() => { $("#lerr").textContent = "パスワードが違うか、データを読み込めませんでした"; }); };
 $("#pw").onkeydown = e => { if (e.key === "Enter") $("#go").click(); };
 const saved = localStorage.getItem("toto_pw");
 if (saved) start(saved).catch(() => localStorage.removeItem("toto_pw"));
+$("#reload").onclick = () => PW && load(PW).then(c => toast(c ? "最新データに更新しました" : "すでに最新です")).catch(() => toast("読み込めませんでした"));
+// 開いている間は5分ごと、画面に戻ったときにも新しいデータを確認
+setInterval(() => { if (PW && !document.hidden) load(PW, true).catch(() => {}); }, 5 * 60 * 1000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden && PW) load(PW, true).catch(() => {}); });
 
 const drawer = on => { $("#drawer").classList.toggle("show", on); $("#mask").classList.toggle("show", on); };
 $("#openSet").onclick = () => { $("#budget").value = S.budget; $("#alpha").value = S.alpha; $("#aval").textContent = (+S.alpha).toFixed(1);
@@ -399,10 +425,21 @@ function standText(st) {
   if (!st || !st.n) return "-";
   return `${st.rank}位/${st.n}` + (st.prog >= .5 ? (st.stake ? "・懸かっている" : "・消化試合") : "");
 }
+// 直近の得点・失点
+const gsText = g => g && g.n5 ? `直近${g.n5}: 得${g.gf5} 失${g.ga5}` : "";
+function recentHtml(r) {
+  const col = (name, rec, g) => {
+    const li = (rec || []).map(x => { const c = x.gf > x.ga ? "w" : x.gf < x.ga ? "l" : "d";
+      return `<li><span>${x.d}</span><span>${x.ha === "H" ? "H" : "A"}</span><span>${esc(x.opp)}</span><b class="${c}">${x.gf}-${x.ga}</b></li>`; }).join("");
+    const tot = g && g.n5 ? `<div class="tot num">直近${g.n5}試合 得点${g.gf5}・失点${g.ga5}（無失点${g.cs5}・無得点${g.fts5}）<br>直近${g.n10}試合の平均 得点${g.gf10}・失点${g.ga10}</div>` : "";
+    return `<div><h4>${esc(name)} の直近の試合</h4><ul>${li || "<li>-</li>"}</ul>${tot}</div>`;
+  };
+  return `<div class="rec">${col(r.home, r.rec_h, r.gs_h)}${col(r.away, r.rec_a, r.gs_a)}</div>`;
+}
 
 function header() {
   const fresh = D.lag <= 10 ? "var(--ok)" : D.lag <= 21 ? "var(--g2)" : "var(--ng)";
-  $("#upd").innerHTML = `<span class="fresh" style="background:${fresh}"></span>更新 ${ago(D.updated)}・結果 ${D.res_to.slice(5)}まで`;
+  $("#upd").innerHTML = `<span class="fresh" style="background:${fresh}"></span>更新 ${ago(D.updated)}${D.mode === "quick" ? "（試合日のこまめな更新）" : ""}・結果 ${D.res_to.slice(5)}まで`;
 }
 
 function render() {
@@ -466,7 +503,6 @@ function hero(K, slots, T) {
   </div>`;
 }
 
-// 外れから学んだ補正と、直前情報（市場・出場停止）の反映
 function appliedCard(K) {
   if (K.kind === "totoGOAL3") return "";
   const L = D.learning, ls = (L.lessons || [])[0], mk = L.market || {};
@@ -476,7 +512,7 @@ function appliedCard(K) {
   const susp = K.rows.filter(r => r.susp_h || r.susp_a);
   let h = `<div class="card"><h3>直前情報と学習の反映</h3>`;
   h += `<p class="desc">WINNERのオッズ（市場）: ${withM}/${K.rows.length}試合で取得・` +
-       (mk.a ? `予想に重み${mk.a}で反映中` : `記録中（${mk.n}/${mk.need}試合で効果を検証して反映）`) +
+       (mk.a ? `予想に重み${mk.a}で反映中` : `記録中（${mk.n || 0}/${mk.need || 80}試合で効果を検証して反映）`) +
        `。出場停止あり: ${susp.length}試合。${ls ? `第${ls.round}回の振り返り（本命 ${ls.hits}/${ls.known}）を含む累積データで補正を検証済み。` : ""}</p>`;
   if (warn.length) h += `<div class="side" style="align-items:flex-start"><span class="badge b-ng">荒れ注意</span><span style="text-align:right">${warn.map(r => {
       const a = amax(r.p), b = amax(r.m); return `No.${r.no} ${esc(r.home)}-${esc(r.away)}：予想は${OUT3[a]}、市場は${OUT3[b]}${a === b ? "（確率に差）" : ""}`; }).join("<br>")}</span></div>`;
@@ -513,10 +549,12 @@ function adviceCard(K, slots, T) {
       else if (sel.length === 1 && s.m[mk] >= .5) why += `。市場も${pct(s.m[mk])}で同じ見立て`; }
     if (s.v && !isG) {
       const maj = s.v.indexOf(Math.max(...s.v));
-      if (!sel.includes(maj) && s.v[maj] >= .45) why += `。toto投票の${pct(s.v[maj])}が推す${lab(maj)}を外す逆張り`;
+      if (!sel.includes(maj) && s.v[maj] >= .45) why += `。投票の${pct(s.v[maj])}が推す${lab(maj)}を外す逆張り`;
     }
     if (val.length) why += `。${val.map(lab).join("・")}は投票率より予想が高く妙味あり`;
     if (!isG && (s.r.susp_h || s.r.susp_a)) why += `。出場停止 ${s.r.home}${s.r.susp_h}人・${s.r.away}${s.r.susp_a}人`;
+    if (!isG && s.r.gs_h && s.r.gs_a && s.r.gs_h.n5 && s.r.gs_a.n5)
+      why += `。直近5試合 ${s.r.home} 得${s.r.gs_h.gf5}失${s.r.gs_h.ga5}・${s.r.away} 得${s.r.gs_a.gf5}失${s.r.gs_a.ga5}`;
     return {i, s, sel, cov, type, why, risk: sel.length === 1 && sel.length < p.length ? 1 - cov : 0};
   });
   const singles = items.filter(x => x.sel.length === 1 && x.sel.length < x.s.p.length);
@@ -528,8 +566,7 @@ function adviceCard(K, slots, T) {
     (singles.length ? `、残り${singles.length}${isG ? "枠" : "試合"}は1点に絞っています。` : `ています。`));
   else lines.push(`予算内では複数選択ができないため、全${isG ? "枠" : "試合"}を確率1位の1点で組んでいます。`);
   if (weak.length) lines.push(`外れやすいのは ${weak.map(x => `${isG ? x.s.key : "No." + x.s.r.no}（${name(x.s)}、外れる確率${pct(x.risk)}）`).join("、")}。`);
-  if (T.share !== null) lines.push(T.share < .02
-    ? `当たった場合、同じ組み合わせを当てる人は少なめ（${oneIn(T.share)}）。`
+  if (T.share !== null) lines.push(T.share < .02 ? `当たった場合、同じ組み合わせを当てる人は少なめ（${oneIn(T.share)}）。`
     : `人気どおりの組み合わせが多く、当たっても配当は控えめになりやすいです。`);
   const steps = [100, 300, 1000, 3000, 10000], nb = steps.find(b => b > S.budget);
   if (nb) { const T2 = buildTicket(slots, Math.floor(nb / 100), S.alpha);
@@ -551,24 +588,29 @@ function badges(r) {
   return b;
 }
 function details(r) {
+  const s2 = x => x != null ? sgn(x) : "-";
   let h = `<dl class="kv">
     <dt></dt><dd><b>${esc(r.home)}</b></dd><dd class="r"><b>${esc(r.away)}</b></dd>
     <dt>順位</dt><dd>${standText(r.st_h)}</dd><dd class="r">${standText(r.st_a)}</dd>
     <dt>直近5</dt><dd>${formHtml(r.form_h)}</dd><dd class="r">${formHtml(r.form_a)}</dd>
+    <dt>得点・失点(直近5)</dt><dd class="num">${r.gs_h ? `${r.gs_h.gf5}・${r.gs_h.ga5}` : "-"}</dd><dd class="r num">${r.gs_a ? `${r.gs_a.gf5}・${r.gs_a.ga5}` : "-"}</dd>
     <dt>勝点(直近5)</dt><dd class="num">${r.form_h.pts}</dd><dd class="r num">${r.form_a.pts}</dd>
-    <dt>予想とのずれ</dt><dd class="num">${r.resid_h != null ? sgn(r.resid_h) : "-"}</dd><dd class="r num">${r.resid_a != null ? sgn(r.resid_a) : "-"}</dd>
+    <dt>予想とのずれ</dt><dd class="num">${s2(r.resid_h)}</dd><dd class="r num">${s2(r.resid_a)}</dd>
+    <dt>得失点の調子</dt><dd class="num">${s2(r.gform_h)}</dd><dd class="r num">${s2(r.gform_a)}</dd>
+    <dt>ホーム/アウェイ別</dt><dd class="num">${s2(r.venue_h)}</dd><dd class="r num">${s2(r.venue_a)}</dd>
     <dt>出場停止</dt><dd class="num">${r.susp_h ?? 0}人</dd><dd class="r num">${r.susp_a ?? 0}人</dd>
     <dt>中○日</dt><dd class="num">${r.rest_h ?? "-"}日</dd><dd class="r num">${r.rest_a ?? "-"}日</dd>
     <dt>Elo</dt><dd class="num">${r.elo_h ?? "-"}</dd><dd class="r num">${r.elo_a ?? "-"}</dd>
     ${r.lam ? `<dt>期待得点</dt><dd class="num">${r.lam[0].toFixed(2)}</dd><dd class="r num">${r.lam[1].toFixed(2)}</dd>` : ""}
   </dl>
+  ${recentHtml(r)}
   <div class="side"><span>対戦成績（${esc(r.home)}視点）</span><b>${r.h2h}</b></div>`;
   if (r.m) h += `<div class="side"><span>市場（WINNERのオッズ）</span><span class="num">${r.m.map((x, k) => OUT3[k] + " " + pct(x)).join(" / ")}${r.div != null ? `・食い違い ${pct(r.div)}` : ""}</span></div>`;
   if (r.scores && r.scores.length) h += `<div class="side"><span>出やすいスコア</span></div><div class="sc">${r.scores.map(([a, b, p]) => `<span>${a}-${b}　${pct(p)}</span>`).join("")}</div>`;
   if (r.reasons && r.reasons.length)
     h += `<div class="fix"><b>学習した補正・市場の反映</b><br>${r.p_base ? `補正前 ${r.p_base.map(x => pct(x)).join("/")} → 最終 ${r.p.map(x => pct(x)).join("/")}<br>` : ""}${reasonText(r.reasons).join("<br>")}</div>`;
   if (S.detail && r.p_poi && r.p_elo) h += `<div class="side"><span>モデル別</span><span class="num">ポアソン ${r.p_poi.map(x => pct(x)).join("/")}　Elo ${r.p_elo.map(x => pct(x)).join("/")}</span></div>`;
-  h += `<p class="desc" style="margin:6px 0 0">予想とのずれ＝最近の試合で『予想より1試合あたり何勝点多く（少なく）取ったか』。食い違い＝予想と市場の確率の差の大きさ（${pct(D.diverge)}以上で荒れ注意）。</p>`;
+  h += `<p class="desc" style="margin:6px 0 0">中○日はACL・天皇杯などの試合も含めた間隔。予想とのずれ＝最近『予想より1試合あたり何勝点多く取ったか』。得失点の調子＝最近『期待より何点多く得点し（少なく失点し）たか』。ホーム/アウェイ別＝その会場での予想とのずれ。</p>`;
   return h;
 }
 function predView(K, slots, T) {
@@ -578,7 +620,7 @@ function predView(K, slots, T) {
       const id = K.kind + r.no, op = S.expand || open.has(id);
       h += `<div class="card m ${op ? "open" : ""}" data-id="${id}">
         <div class="mh"><span class="no">${r.no}</span>${r.date}(${r.dow}) ${r.time}${r.m_g_h ? `<span class="badge b-mk">市場あり</span>` : ""}<span class="chev">▼</span></div>
-        <div class="vs"><div class="tm">${esc(r.home)}<small>${tinfo(r.ti_h)}</small></div><div style="color:var(--sub);font-size:.75rem">vs</div><div class="tm r">${esc(r.away)}<small>${tinfo(r.ti_a)}</small></div></div>`;
+        <div class="vs"><div class="tm">${esc(r.home)}<small>${tinfo(r.ti_h)} <span class="gfga">${gsText(r.gs_h)}</span></small></div><div style="color:var(--sub);font-size:.75rem">vs</div><div class="tm r">${esc(r.away)}<small><span class="gfga">${gsText(r.gs_a)}</span> ${tinfo(r.ti_a)}</small></div></div>`;
       [[r.g_h, r.v_h, r.m_g_h, "ホーム"], [r.g_a, r.v_a, r.m_g_a, "アウェイ"]].forEach(([g, v, m, side], j) => {
         const sel = T.picks[2 * i + j];
         h += `<div class="side"><span>${side}の得点</span><span class="picks">${sel.map(k => `<span class="pk" style="background:${C4[k]};width:26px;height:24px;font-size:.8rem">${k === 3 ? "3+" : k}</span>`).join("")}</span></div>`
@@ -595,9 +637,9 @@ function predView(K, slots, T) {
       h += `<div class="card m ${op ? "open" : ""}" data-id="${id}">
         <div class="mh"><span class="no">${r.no}</span>${r.date}(${r.dow}) ${r.time}${badges(r)}<span class="chev">▼</span></div>
         <div class="vs">
-          <div class="tm">${esc(r.home)}<small>${tinfo(r.ti_h)} ${formHtml(r.form_h)}</small></div>
+          <div class="tm">${esc(r.home)}<small>${tinfo(r.ti_h)} ${formHtml(r.form_h)}</small><small class="gfga">${gsText(r.gs_h)}</small></div>
           <div class="picks">${OUT3.map((o, k) => sel.includes(k) ? `<span class="pk" style="background:${pickColor(o)}">${o}</span>` : "").join("")}</div>
-          <div class="tm r">${esc(r.away)}<small>${formHtml(r.form_a)} ${tinfo(r.ti_a)}</small></div>
+          <div class="tm r">${esc(r.away)}<small>${formHtml(r.form_a)} ${tinfo(r.ti_a)}</small><small class="gfga">${gsText(r.gs_a)}</small></div>
         </div>
         ${bar(r.p, ["ホーム","分","アウェイ"], C3)}${vbar(r.v, C3)}${mbar(r.m, C3)}
         <div class="legend3 num">${legend}</div>
@@ -606,7 +648,7 @@ function predView(K, slots, T) {
         <div class="more">${details(r)}</div>
       </div>`;
     });
-    h += `<p class="foot" style="text-align:left">太い帯＝最終予想、薄い細帯＝toto投票率、点線の細帯＝市場（WINNERのオッズ）。<span style="color:var(--val);font-weight:700">オレンジ</span>＝予想が投票率の1.25倍以上。「荒れ注意」＝予想と市場の見立てが大きく食い違う試合。カードをタップで詳細。</p>`;
+    h += `<p class="foot" style="text-align:left">太い帯＝最終予想、薄い細帯＝投票率、点線の細帯＝市場（WINNERのオッズ）。「直近5: 得○ 失○」＝直近5試合の得点・失点の合計（全大会）。カードをタップで直近の試合結果などの詳細。</p>`;
   }
   return h;
 }
@@ -624,26 +666,32 @@ function sheetView(K, slots, T) {
 }
 
 // ================= 購入の記録と当たり外れの判定 =================
-// 記録はこの端末のブラウザに保存（サーバーには送らない）。結果は公式くじ結果から自動で判定。
-const BK = "toto_buy", RK = "toto_results";
+const BK = "toto_buy", RK = "toto_results_v3";
+localStorage.removeItem("toto_results");
 let BUY = JSON.parse(localStorage.getItem(BK) || "[]");
 let RES = JSON.parse(localStorage.getItem(RK) || "{}");
 let DRAFT = null, LAST_T = null;
 const saveBuy = () => localStorage.setItem(BK, JSON.stringify(BUY));
-const GRADES = {"toto": ["1等", "2等", "3等"]};
+const GRADES = {"toto": ["1等", "2等", "3等"], "totoGOAL3": ["1等", "2等"]};
+const RULE = {"toto": "13試合的中で1等、12試合で2等、11試合で3等", "totoGOAL3": "6枠すべて的中で1等、5枠で2等",
+              "mini toto-A組": "5試合すべて的中で1等", "mini toto-B組": "5試合すべて的中で1等"};
 const labsOf = kind => kind === "totoGOAL3" ? ["0","1","2","3+"] : OUT3;
 const colOf = (kind, k) => kind === "totoGOAL3" ? C4[k] : pickColor(OUT3[k]);
 const unitsOf = t => t.picks.reduce((c, p) => c * p.length, 1);
+const slotName = (K, s) => K.kind === "totoGOAL3" ? `${s.key.endsWith("H") ? s.r.home : s.r.away}の得点` : `${s.r.home}-${s.r.away}`;
 
 function syncResults() {
   if (!D) return;
   (D.reviews || []).forEach(V => {
-    RES[V.summary.round + "|" + V.kind] = {actual: V.rows.map(r => r.actual ?? null), complete: !!V.summary.complete};
+    const key = V.summary.round + "|" + V.kind, old = RES[key] || {actual: []};
+    const last = V.rows.map(r => r.date).filter(Boolean).sort().at(-1) || null;
+    RES[key] = {actual: V.rows.map((r, i) => r.actual ?? old.actual[i] ?? null),
+                complete: V.rows.every((r, i) => (r.actual ?? old.actual[i]) != null),
+                fin: !!V.summary.complete, last};
   });
   localStorage.setItem(RK, JSON.stringify(RES));
 }
 
-// 当たり外れ：試合ごとに『選んだ中に結果があるか』を数え、口ごとの外れ数の分布から等級別の当たり口数を出す
 function judge(t) {
   const R = RES[t.round + "|" + t.kind], n = t.picks.length, g = (GRADES[t.kind] || ["1等"]).length;
   if (!R || R.actual.length !== n) return {state: "wait", text: "結果待ち", cells: t.picks.map(() => null), known: 0, n, miss: 0};
@@ -652,17 +700,19 @@ function judge(t) {
     const a = R.actual[i];
     let c, w, st;
     if (a == null) {
-      if (!R.complete) return null;
-      c = p.length; w = 0; st = "void";              // 中止などで結果なし → 全的中扱い
+      const voidOk = R.fin && R.last && (Date.now() - new Date(R.last + "T23:59:00+09:00")) / 864e5 >= 2;
+      if (!voidOk) return null;
+      known++; c = p.length; w = 0; st = "void";
     } else {
-      known++; c = p.includes(a) ? 1 : 0; w = p.length - c; st = c ? "hit" : "miss"; if (!c) miss++;
+      known++; c = p.includes(a) ? 1 : 0; w = p.length - c; st = c ? "hit" : "miss";
+      if (!c) miss++;
     }
     const np = new Array(poly.length + 1).fill(0);
     poly.forEach((v, j) => { np[j] += v * c; np[j + 1] += v * w; });
     poly = np;
     return st;
   });
-  if (R.complete || known === n) {
+  if (known === n) {
     const names = GRADES[t.kind] || ["1等"];
     const wins = names.map((nm, j) => ({nm, n: poly[j] || 0})).filter(x => x.n > 0);
     return wins.length ? {state: "win", wins, text: "的中 " + wins.map(x => `${x.nm}${x.n}口`).join("・"), cells, known, n, miss}
@@ -673,102 +723,154 @@ function judge(t) {
 }
 const stBadge = j => `<span class="badge ${j.state === "win" ? "b-ok" : j.state === "lose" ? "b-ng" : "b-gray"}">${j.text}</span>`;
 
+function evalTicket(kind, picks, P, V, M, names, keys) {
+  const n = picks.length, labs = labsOf(kind).map(x => "「" + x + "」"), units = picks.reduce((c, p) => c * p.length, 1);
+  const KD = i => kind === "totoGOAL3" ? keys[i] : "No." + keys[i];
+  const cov = picks.map((p, i) => p.reduce((a, k) => a + P[i][k], 0));
+  const hit = cov.reduce((a, c) => a * c, 1);
+  let poly = [1];
+  cov.forEach(c => { const np = new Array(poly.length + 1).fill(0); poly.forEach((v, j) => { np[j] += v * c; np[j + 1] += v * (1 - c); }); poly = np; });
+  const gprob = (GRADES[kind] || ["1等"]).map((nm, j) => ({nm, p: poly[j] || 0}));
+  const any = gprob.reduce((a, g) => a + g.p, 0);
+  const best = buildTicket(P.map((p, i) => ({p, v: V[i] || null})), units, 0);
+  const ratio = best.hit > 0 ? hit / best.hit : 0;
+  const grade = ratio >= .9 ? "A" : ratio >= .6 ? "B" : ratio >= .3 ? "C" : "D";
+  const gtext = {A: "同じ金額でほぼ最も当たりやすい組み方", B: "おおむね良い組み方", C: "改善の余地あり", D: "同じ金額でもっと当たりやすい組み方があります"}[grade];
+  const share = V.every(v => v) ? picks.reduce((a, p, i) => a * p.reduce((s, k) => s + P[i][k] * V[i][k], 0) / Math.max(cov[i], 1e-9), 1) : null;
+  const items = [];
+  picks.forEach((p, i) => { if (p.length === 1 && cov[i] < .45) { const top = amax(P[i]);
+    items.push({t: "ng", w: 1 - cov[i], s: `${KD(i)} ${names[i]}：${labs[p[0]]}の1点（当たる確率${pct(cov[i])}）。` + (top !== p[0] ? `予想の最有力は${labs[top]}（${pct(P[i][top])}）` : `混戦で外れやすい試合`)}); } });
+  picks.forEach((p, i) => p.forEach(k => { if (P[i][k] < .15 && p.length < P[i].length)
+    items.push({t: "ng", w: .5 - P[i][k], s: `${KD(i)} ${names[i]}：${labs[k]}は予想確率${pct(P[i][k])}の穴狙い` + (V[i] && V[i][k] < .1 ? `（投票率も${pct(V[i][k])}と低く、当たれば高配当）` : "")}); }));
+  picks.forEach((p, i) => { const top = amax(P[i]); if (p.length > 1 && P[i][top] >= .6 && p.includes(top))
+    items.push({t: "tip", w: P[i][top] - .5, s: `${KD(i)} ${names[i]}：${labs[top]}が${pct(P[i][top])}と堅い試合に${p.length}点使っています。ここを1点にして、混戦の試合に回すと効率的`}); });
+  picks.forEach((p, i) => { if (M[i]) { const mk = amax(M[i]); if (!p.includes(mk) && M[i][mk] >= .45)
+    items.push({t: "mk", w: M[i][mk] - .3, s: `${KD(i)} ${names[i]}：市場（WINNER）は${labs[mk]}を${pct(M[i][mk])}で最有力と見ていますが、選んでいません`}); } });
+  const sugg = [], tryHit = np => np.reduce((a, p, i) => a * p.reduce((s, k) => s + P[i][k], 0), 1);
+  picks.forEach((p, i) => p.forEach(k => { for (let c = 0; c < P[i].length; c++) { if (p.includes(c)) continue;
+    const np = picks.map(x => [...x]); np[i] = p.map(x => x === k ? c : x).sort((a, b) => a - b);
+    const h2 = tryHit(np); if (h2 > hit * 1.05) sugg.push({h: h2, s: `${KD(i)}の${labs[k]}を${labs[c]}に変える`, np}); } }));
+  picks.forEach((p, i) => { if (p.length !== 2) return; picks.forEach((q, j) => { if (j === i || q.length !== 1) return;
+    p.forEach(drop => { const add = [...Array(P[j].length).keys()].filter(c => !q.includes(c)).sort((a, b) => P[j][b] - P[j][a])[0];
+      const np = picks.map(x => [...x]); np[i] = p.filter(x => x !== drop); np[j] = [...q, add].sort((a, b) => a - b);
+      const h2 = tryHit(np); if (h2 > hit * 1.05) sugg.push({h: h2, s: `${KD(i)}のダブルを${labs[np[i][0]]}の1点にして、${KD(j)}を${np[j].map(x => labs[x]).join("")}のダブルにする`, np}); }); }); });
+  sugg.sort((a, b) => b.h - a.h);
+  const seen = new Set(), tips = [];
+  for (const g of sugg) { if (seen.has(g.s)) continue; seen.add(g.s); tips.push(g); if (tips.length >= 2) break; }
+  const good = [], unit = kind === "totoGOAL3" ? "枠" : "試合";
+  const ss = picks.filter((p, i) => p.length === 1 && cov[i] >= .55).length;
+  if (ss) good.push(`本命が55%以上の${ss}${unit}を1点で効率よく押さえています`);
+  const cc = picks.filter((p, i) => p.length > 1 && Math.max(...P[i]) < .45).length;
+  if (cc) good.push(`混戦の${cc}${unit}を複数選択でカバーしています`);
+  items.sort((a, b) => b.w - a.w);
+  return {units, hit, gprob, any, best, ratio, grade, gtext, share, items: items.slice(0, 6), tips, good, expHits: cov.reduce((a, c) => a + c, 0), n};
+}
+function evalHtml(E, kind, opts = {}) {
+  const unit = kind === "totoGOAL3" ? "枠" : "試合";
+  let gp;
+  if (kind === "toto") gp = `<div><b>${oneIn(E.gprob[0].p)}</b><span>1等（全13的中）</span></div><div><b>${oneIn(E.gprob[1].p)}</b><span>2等（12的中）</span></div><div><b>${oneIn(E.gprob[2].p)}</b><span>3等（11的中）</span></div>`;
+  else if (kind === "totoGOAL3") gp = `<div><b>${oneIn(E.gprob[0].p)}</b><span>1等（全6的中）</span></div><div><b>${oneIn(E.gprob[1].p)}</b><span>2等（5的中）</span></div><div><b>${E.share != null ? oneIn(E.share) : "-"}</b><span>同じく当たる人</span></div>`;
+  else gp = `<div><b>${oneIn(E.hit)}</b><span>的中（全${E.n}${unit}）</span></div><div><b>${E.expHits.toFixed(1)}/${E.n}</b><span>当たる${unit}数の見込み</span></div><div><b>${E.share != null ? oneIn(E.share) : "-"}</b><span>同じく当たる人</span></div>`;
+  let h = `<div class="ev"><div class="evh"><span class="gr g${E.grade}">${E.grade}</span><div><b>${E.gtext}</b>
+    <span>同じ${E.units}口で組める最も当たりやすい買い目と比べて、全的中の確率は${pct(E.ratio)}（${oneIn(E.hit)} ／ 最良 ${oneIn(E.best.hit)}）</span></div></div><div class="evg num">${gp}</div>`;
+  if (kind === "toto" || kind === "totoGOAL3") h += `<p class="desc" style="margin:-4px 0 6px">いずれかの等級に当たる確率 ${pct(E.any, E.any < .01 ? 2 : 1)}（${oneIn(E.any)}）・当たる${unit}数の見込み ${E.expHits.toFixed(1)}/${E.n}</p>`;
+  const li = [];
+  E.good.forEach(s => li.push(`<li><em class="e-ok">良い点</em><span>${esc(s)}</span></li>`));
+  E.items.forEach(x => li.push(`<li><em class="${x.t === "ng" ? "e-ng" : x.t === "mk" ? "e-mk" : "e-tip"}">${x.t === "ng" ? "注意" : x.t === "mk" ? "市場" : "効率"}</em><span>${esc(x.s)}</span></li>`));
+  E.tips.forEach(g => li.push(`<li><em class="e-tip">改善案</em><span>${esc(g.s)}と、同じ${E.units}口で全的中の確率 ${pct(E.hit, E.hit < .01 ? 3 : 1)} → ${pct(g.h, g.h < .01 ? 3 : 1)}（${(g.h / E.hit).toFixed(2)}倍）</span></li>`));
+  if (li.length) h += `<ul class="evl">${li.join("")}</ul>`;
+  if (opts.actions && (E.tips.length || E.ratio < .9)) h += `<div class="evb">${E.tips.length ? `<button id="evTip">改善案1を反映</button>` : ""}${E.ratio < .9 ? `<button id="evBest">同じ口数の最良に置き換え</button>` : ""}</div>`;
+  return h + `</div>`;
+}
+function ticketProbs(t) {
+  if (t.snap) return t.snap;
+  const K = (D.kinds || []).find(k => k.round === t.round && k.kind === t.kind);
+  if (K) { const sl = slotsOf(K); return {P: sl.map(s => s.p), V: sl.map(s => s.v || null), M: sl.map(s => s.m || null), names: sl.map(s => slotName(K, s))}; }
+  return null;
+}
 function ticketCells(t, j) {
   const labs = labsOf(t.kind), R = RES[t.round + "|" + t.kind];
-  return `<div class="bgrid">` + t.picks.map((p, i) => {
-    const a = R && R.actual && R.actual[i] != null ? labs[R.actual[i]] : null;
+  return `<div class="bgrid">` + t.picks.map((p, i) => { const a = R && R.actual && R.actual[i] != null ? labs[R.actual[i]] : null;
     return `<div class="bc ${j.cells[i] === "hit" ? "hit" : j.cells[i] === "miss" ? "miss" : ""}"><span>${esc(t.keys ? t.keys[i] : i + 1)}</span>
-      <b>${p.map(k => labs[k]).join("")}</b><small>${a != null ? "結果 " + a : j.cells[i] === "void" ? "中止" : "-"}</small></div>`;
-  }).join("") + `</div>`;
+      <b>${p.map(k => labs[k]).join("")}</b><small>${a != null ? "結果 " + a : j.cells[i] === "void" ? "中止扱い" : "-"}</small></div>`; }).join("") + `</div>`;
 }
-
+function postReview(t, pr) {
+  const R = RES[t.round + "|" + t.kind]; if (!R || !pr) return "";
+  const labs = labsOf(t.kind), out = [];
+  t.picks.forEach((p, i) => { const a = R.actual[i]; if (a == null || p.includes(a)) return;
+    out.push(`${t.keys ? t.keys[i] : i + 1} ${esc(pr.names ? pr.names[i] : "")}：結果 ${labs[a]}（予想確率${pct(pr.P[i][a])}${pr.P[i][a] < .2 ? "・予想外" : pr.P[i][a] >= .35 ? "・十分ありえた" : ""}）`); });
+  return out.length ? `<div class="cmt"><b>外れた${t.kind === "totoGOAL3" ? "枠" : "試合"}</b>${out.join("<br>")}</div>` : "";
+}
 function ticketBlock(t, showRound) {
-  const j = judge(t), units = unitsOf(t);
-  return `<div class="tk">
-    <div class="tkh"><span>${showRound ? `<b>第${t.round}回 ${esc(t.kind)}</b>　` : ""}${units}口・${(units * 100).toLocaleString()}円${t.memo ? `・${esc(t.memo)}` : ""}</span>${stBadge(j)}</div>
-    ${ticketCells(t, j)}
+  const j = judge(t), units = unitsOf(t), pr = ticketProbs(t);
+  let ev = "";
+  if (pr) { const E = evalTicket(t.kind, t.picks, pr.P, pr.V, pr.M, pr.names || t.picks.map(() => ""), t.keys || t.picks.map((_, i) => String(i + 1)));
+    ev = `<details class="evd"><summary>購入内容の評価（${E.grade}）を見る</summary>${evalHtml(E, t.kind)}</details>`; }
+  return `<div class="tk"><div class="tkh"><span>${showRound ? `<b>第${t.round}回 ${esc(t.kind)}</b>　` : ""}${units}口・${(units * 100).toLocaleString()}円${t.memo ? `・${esc(t.memo)}` : ""}</span>${stBadge(j)}</div>
+    ${ticketCells(t, j)}${j.known ? postReview(t, pr) : ""}${ev}
     <div class="tkf"><span>${new Date(t.created).toLocaleString("ja-JP", {month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit"})} 記録</span>
-      <span>${j.state === "win" ? `払戻金 <input class="pay" type="number" min="0" step="10" data-id="${t.id}" value="${t.payout ?? ""}" placeholder="円"> ` : ""}<button class="lnk" data-del="${t.id}">削除</button></span></div>
-  </div>`;
+      <span>${j.state === "win" ? `払戻金 <input class="pay" type="number" min="0" step="10" data-id="${t.id}" value="${t.payout ?? ""}" placeholder="円"> ` : ""}<button class="lnk" data-del="${t.id}">削除</button></span></div></div>`;
 }
-
+let DRAFT_EVAL = null;
 function buyView() {
   S.kind = Math.min(S.kind, D.kinds.length - 1);
   const K = D.kinds[S.kind], slots = slotsOf(K), key = K.round + "|" + K.kind, labs = labsOf(K.kind);
   if (!DRAFT || DRAFT.key !== key) DRAFT = {key, picks: slots.map(() => []), memo: ""};
-  const units = DRAFT.picks.reduce((c, p) => c * p.length, 1), ok = DRAFT.picks.every(p => p.length);
-  const dl = left(K.deadline);
+  const units = DRAFT.picks.reduce((c, p) => c * p.length, 1), ok = DRAFT.picks.every(p => p.length), dl = left(K.deadline);
   let h = `<div class="ktabs">` + D.kinds.map((k, i) => `<button class="${i === S.kind ? "on" : ""}" data-k="${i}">${k.kind.replace("mini toto-", "mini ")}</button>`).join("") + `</div>`;
   h += `<div class="card"><h3>第${K.round}回 ${esc(K.kind)} の購入を記録</h3>
-    <p class="desc">実際に買った選択肢をタップして「記録する」を押します（ダブル・トリプルは複数タップ）。結果が出ると自動で当たり外れを判定します。${dl && dl.cls === "over" ? "<b>この回の販売は締め切られています。</b>" : ""}</p>
+    <p class="desc">買う（買った）選択肢をタップします（ダブル・トリプルは複数タップ）。入力するとすぐに下に評価が出ます。ボタンの小さい数字は予想確率。${dl && dl.cls === "over" ? "<b>この回の販売は締め切られています。</b>" : ""}</p>
     <table class="btable">` + slots.map((s, i) => {
-      const nm = K.kind === "totoGOAL3" ? `${esc(s.key.endsWith("H") ? s.r.home : s.r.away)} <span style="color:var(--sub);font-size:.68rem">${s.key.endsWith("H") ? "H" : "A"}</span>`
-                                         : `${esc(s.r.home)}<span style="color:var(--sub)"> - </span>${esc(s.r.away)}`;
-      return `<tr><td style="font-weight:800;width:30px">${esc(s.key)}</td><td class="t">${nm}</td>` +
-        labs.map((l, k) => { const on = DRAFT.picks[i].includes(k);
-          return `<td style="width:44px"><button class="bt ${on ? "on" : ""}" data-s="${i}" data-o="${k}" style="${on ? `background:${colOf(K.kind, k)}` : ""}">${l}</button></td>`; }).join("") + `</tr>`;
-    }).join("") + `</table>
-    <div class="bsum"><span>${ok ? `<b>${units}口</b>・${(units * 100).toLocaleString()}円` : `未選択 ${DRAFT.picks.filter(p => !p.length).length}${K.kind === "totoGOAL3" ? "枠" : "試合"}`}</span></div>
-    <input class="memo" id="bMemo" placeholder="メモ（任意：購入先・口数の内訳など）" value="${esc(DRAFT.memo || "")}">
-    <div class="brow"><button id="bRec">おすすめを入れる</button><button id="bClr">クリア</button>
-      <button class="pri" id="bSave" ${ok ? "" : "disabled"}>記録する</button></div></div>`;
-
+      const nm = K.kind === "totoGOAL3" ? `${esc(s.key.endsWith("H") ? s.r.home : s.r.away)} <span style="color:var(--sub);font-size:.68rem">${s.key.endsWith("H") ? "H" : "A"}</span>` : `${esc(s.r.home)}<span style="color:var(--sub)"> - </span>${esc(s.r.away)}`;
+      return `<tr><td style="font-weight:800;width:30px">${esc(s.key)}</td><td class="t">${nm}</td>` + labs.map((l, k) => { const on = DRAFT.picks[i].includes(k);
+        return `<td style="width:44px"><button class="bt ${on ? "on" : ""}" data-s="${i}" data-o="${k}" style="${on ? `background:${colOf(K.kind, k)}` : ""}">${l}<small>${pct(s.p[k])}</small></button></td>`; }).join("") + `</tr>`;
+    }).join("") + `</table><div class="bsum"><span>${ok ? `<b>${units}口</b>・${(units * 100).toLocaleString()}円` : `未選択 ${DRAFT.picks.filter(p => !p.length).length}${K.kind === "totoGOAL3" ? "枠" : "試合"}`}</span></div>`;
+  DRAFT_EVAL = null;
+  if (ok) { DRAFT_EVAL = evalTicket(K.kind, DRAFT.picks, slots.map(s => s.p), slots.map(s => s.v || null), slots.map(s => s.m || null), slots.map(s => slotName(K, s)), slots.map(s => s.key));
+    h += `<h3 style="margin-top:6px">購入内容の評価</h3>` + evalHtml(DRAFT_EVAL, K.kind, {actions: true}); }
+  else h += `<p class="desc" style="margin:4px 0">全${K.kind === "totoGOAL3" ? "枠" : "試合"}を選ぶと評価が表示されます。</p>`;
+  h += `<input class="memo" id="bMemo" placeholder="メモ（任意：購入先・口数の内訳など）" value="${esc(DRAFT.memo || "")}">
+    <div class="brow"><button id="bRec">おすすめを入れる</button><button id="bClr">クリア</button><button class="pri" id="bSave" ${ok ? "" : "disabled"}>記録する</button></div></div>`;
   const mine = BUY.filter(t => t.round === K.round && t.kind === K.kind);
-  h += `<div class="card"><h3>この回の購入（${mine.length}件）</h3>` +
-    (mine.length ? mine.map(t => ticketBlock(t, false)).join("") : `<p class="desc" style="margin:0">まだ記録はありません。</p>`) +
-    `<p class="desc" style="margin:6px 0 0">緑の枠＝選んだ中に結果あり、赤の枠＝外れ。${K.kind === "toto" ? "totoは13試合的中で1等、12試合で2等、11試合で3等。" : "全" + (K.kind === "totoGOAL3" ? "枠" : "試合") + "的中で1等。"}</p></div>`;
-
+  h += `<div class="card"><h3>この回の購入（${mine.length}件）</h3>` + (mine.length ? mine.map(t => ticketBlock(t, false)).join("") : `<p class="desc" style="margin:0">まだ記録はありません。</p>`) +
+    `<p class="desc" style="margin:6px 0 0">緑の枠＝選んだ中に結果あり、赤の枠＝外れ。${RULE[K.kind] || ""}。結果は試合終了後の確定スコアで判定します。</p></div>`;
   const all = [...BUY].sort((a, b) => b.round - a.round || String(b.created).localeCompare(String(a.created)));
-  const js = all.map(judge);
-  const spent = all.reduce((s, t) => s + unitsOf(t) * 100, 0);
-  const pay = all.reduce((s, t) => s + (+t.payout || 0), 0);
+  const js = all.map(judge), spent = all.reduce((s, t) => s + unitsOf(t) * 100, 0), pay = all.reduce((s, t) => s + (+t.payout || 0), 0);
   const nw = js.filter(j => j.state === "win").length, nd = js.filter(j => j.state !== "wait").length;
-  const others = all.filter(t => !(t.round === K.round && t.kind === K.kind));
-  h += `<div class="card"><h3>購入の履歴と収支</h3>
-    <div class="status num" style="margin-bottom:10px">
+  h += `<div class="card"><h3>購入の履歴と収支</h3><div class="status num" style="margin-bottom:10px">
       <div><span>購入額の合計</span><b>${spent.toLocaleString()}円</b><span>${all.length}件</span></div>
       <div><span>払戻金の合計</span><b>${pay.toLocaleString()}円</b><span>収支 ${pay - spent >= 0 ? "+" : ""}${(pay - spent).toLocaleString()}円</span></div>
       <div><span>的中</span><b>${nw}/${nd}件</b><span>判定済みのうち</span></div>
-      <div><span>判定待ち</span><b>${all.length - nd}件</b><span>結果が出ると自動で更新</span></div>
-    </div>` +
-    others.slice(0, 30).map(t => ticketBlock(t, true)).join("") +
-    `<p class="desc" style="margin:8px 0 0">払戻金は、当たった記録に入力すると収支に反映されます（配当はくじごとに変わるため手入力）。記録はこの端末のブラウザだけに保存されます。機種変更などに備えてバックアップを取ってください。</p>
+      <div><span>判定待ち</span><b>${all.length - nd}件</b><span>結果が出ると自動で更新</span></div></div>` +
+    all.filter(t => !(t.round === K.round && t.kind === K.kind)).slice(0, 30).map(t => ticketBlock(t, true)).join("") +
+    `<p class="desc" style="margin:8px 0 0">払戻金は、当たった記録に入力すると収支に反映されます。記録はこの端末のブラウザだけに保存されます。</p>
     <div class="brow" style="margin-top:6px"><button id="bExp">バックアップ（コピー）</button><button id="bImp">バックアップから復元</button></div></div>`;
   return h;
 }
-
 function bindBuy() {
   const K = D.kinds[S.kind];
-  document.querySelectorAll(".bt").forEach(b => b.onclick = () => {
-    const p = DRAFT.picks[+b.dataset.s], k = +b.dataset.o, j = p.indexOf(k);
+  document.querySelectorAll(".bt").forEach(b => b.onclick = () => { const p = DRAFT.picks[+b.dataset.s], k = +b.dataset.o, j = p.indexOf(k);
     j >= 0 ? p.splice(j, 1) : p.push(k); p.sort((a, c) => a - c); render(); });
   const m = $("#bMemo"); if (m) m.oninput = e => { DRAFT.memo = e.target.value; };
-  const rc = $("#bRec"); if (rc) rc.onclick = () => {
-    const T = buildTicket(slotsOf(K), Math.floor(S.budget / 100), S.alpha);
+  const rc = $("#bRec"); if (rc) rc.onclick = () => { const T = buildTicket(slotsOf(K), Math.floor(S.budget / 100), S.alpha);
     DRAFT.picks = T.picks.map(p => [...p]); render(); toast(`おすすめ（予算${S.budget.toLocaleString()}円）を入れました`); };
   const cl = $("#bClr"); if (cl) cl.onclick = () => { DRAFT.picks = DRAFT.picks.map(() => []); render(); };
-  const sv = $("#bSave"); if (sv) sv.onclick = () => {
-    const slots = slotsOf(K);
-    BUY.push({id: Date.now().toString(36) + Math.random().toString(36).slice(2, 5), round: K.round, kind: K.kind,
-              created: new Date().toISOString(), picks: DRAFT.picks.map(p => [...p]),
-              keys: slots.map(s => s.key), memo: DRAFT.memo || "", payout: null});
+  const et = $("#evTip"); if (et) et.onclick = () => { if (DRAFT_EVAL && DRAFT_EVAL.tips[0]) { DRAFT.picks = DRAFT_EVAL.tips[0].np; render(); toast("改善案を反映しました"); } };
+  const eb = $("#evBest"); if (eb) eb.onclick = () => { if (DRAFT_EVAL) { DRAFT.picks = DRAFT_EVAL.best.picks.map(p => [...p]); render(); toast("同じ口数で最も当たりやすい買い目にしました"); } };
+  const sv = $("#bSave"); if (sv) sv.onclick = () => { const slots = slotsOf(K);
+    BUY.push({id: Date.now().toString(36) + Math.random().toString(36).slice(2, 5), round: K.round, kind: K.kind, created: new Date().toISOString(),
+              picks: DRAFT.picks.map(p => [...p]), keys: slots.map(s => s.key), memo: DRAFT.memo || "", payout: null,
+              snap: {P: slots.map(s => s.p), V: slots.map(s => s.v || null), M: slots.map(s => s.m || null), names: slots.map(s => slotName(K, s))}});
     saveBuy(); DRAFT = null; render(); toast("記録しました"); };
-  document.querySelectorAll("[data-del]").forEach(b => b.onclick = () => {
-    if (!confirm("この購入記録を削除しますか？")) return;
+  document.querySelectorAll("[data-del]").forEach(b => b.onclick = () => { if (!confirm("この購入記録を削除しますか？")) return;
     BUY = BUY.filter(t => t.id !== b.dataset.del); saveBuy(); render(); });
-  document.querySelectorAll("input.pay").forEach(i => i.onchange = () => {
-    const t = BUY.find(x => x.id === i.dataset.id);
+  document.querySelectorAll("input.pay").forEach(i => i.onchange = () => { const t = BUY.find(x => x.id === i.dataset.id);
     if (t) { t.payout = i.value === "" ? null : +i.value; saveBuy(); render(); } });
-  const ex = $("#bExp"); if (ex) ex.onclick = async () => {
-    const txt = JSON.stringify(BUY);
-    try { await navigator.clipboard.writeText(txt); toast("コピーしました（メモ帳などに保存してください）"); }
-    catch (e) { prompt("この文字列を保存してください", txt); } };
-  const im = $("#bImp"); if (im) im.onclick = () => {
-    const s = prompt("バックアップの文字列を貼り付けてください（今の記録に追加されます）");
-    if (!s) return;
+  const ex = $("#bExp"); if (ex) ex.onclick = async () => { const txt = JSON.stringify(BUY);
+    try { await navigator.clipboard.writeText(txt); toast("コピーしました（メモ帳などに保存してください）"); } catch (e) { prompt("この文字列を保存してください", txt); } };
+  const im = $("#bImp"); if (im) im.onclick = () => { const s = prompt("バックアップの文字列を貼り付けてください（今の記録に追加されます）"); if (!s) return;
     try { const arr = JSON.parse(s), ids = new Set(BUY.map(t => t.id)); let n = 0;
-      arr.forEach(t => { if (t && t.id && Array.isArray(t.picks) && !ids.has(t.id)) { BUY.push(t); n++; } });
-      saveBuy(); render(); toast(`${n}件を復元しました`); }
+      arr.forEach(t => { if (t && t.id && Array.isArray(t.picks) && !ids.has(t.id)) { BUY.push(t); n++; } }); saveBuy(); render(); toast(`${n}件を復元しました`); }
     catch (e) { toast("読み込めませんでした"); } };
 }
 
@@ -778,39 +880,46 @@ function lessonCard(ls) {
   const tags = (ls.tags || []).map(t => `<span class="badge b-ng">${esc(t.name)} ${t.n}</span>`).join("");
   const checks = (ls.checks || []).map(c => `<div class="chk"><b>${esc(c.tag)}（${c.n}試合）</b><span>累積で確認: ${esc(c.check)}</span><em>→ ${esc(c.verdict)}</em></div>`).join("");
   const eff = (ls.effects || []).map(e => `No.${e.no} ${esc(e.match)}：${esc(e.feat)}で${e.out}を${sgn(e.pt)}pt`).join("<br>");
-  return `<div class="card lesson"><h3>第${ls.round}回から学んだこと</h3>
+  return `<div class="card"><h3>第${ls.round}回から学んだこと</h3>
     <p class="desc">${ls.at} 分析。本命 ${ls.hits}/${ls.known} 的中${ls.draws != null ? `・引き分け ${ls.draws}試合（想定 ${ls.exp_draws}）` : ""}${ls.mk_n ? `・市場の1番人気どおり ${ls.mk_hits}/${ls.mk_n}` : ""}</p>
     <div class="step"><span class="sn">1</span><div><b>外れの原因（候補）</b><div class="tags">${tags || "<span class='desc'>外れなし</span>"}</div></div></div>
     <div class="step"><span class="sn">2</span><div><b>累積データで確かめた結果</b>${checks || "<p class='desc'>確認対象なし</p>"}</div></div>
     <div class="step"><span class="sn">3</span><div><b>予想の作り方の変更</b><ul style="margin:4px 0 0;padding-left:1.1em">${(ls.changes || []).map(c => `<li>${esc(c)}</li>`).join("")}</ul></div></div>
-    <div class="step"><span class="sn">4</span><div><b>次回の予想への反映</b><br>${eff || "<span class='desc'>補正で2pt以上動いた試合はありません</span>"}</div></div>
-  </div>`;
+    <div class="step"><span class="sn">4</span><div><b>次回の予想への反映</b><br>${eff || "<span class='desc'>補正で2pt以上動いた試合はありません</span>"}</div></div></div>`;
 }
-
+function benchCard(s) {
+  const b = s.bench; if (!b || !b.model) return "";
+  const row = (nm, x, best) => x ? `<tr class="${best ? "best" : ""}"><td>${nm}</td><td>${x.ll.toFixed(3)}</td><td>${x.hits}/${x.n}</td></tr>` : "";
+  const mn = Math.min(...[b.model, b.vote, b.market].filter(Boolean).map(x => x.ll));
+  let h = `<div class="card"><h3>予想・投票率・市場の比較（第${s.round}回）</h3>
+    <p class="desc">対数損失＝実際の結果に付けていた確率の当てはまり（小さいほど良い）。的中＝確率1位が当たった数。</p>
+    <table class="t num"><tr><th>予想の出し手</th><th>対数損失</th><th>1位の的中</th></tr>
+    ${row("このサイト", b.model, b.model.ll === mn)}${row("投票率（世間）", b.vote, b.vote && b.vote.ll === mn)}${row("市場（WINNER）", b.market, b.market && b.market.ll === mn)}</table>`;
+  const c = b.cum || {};
+  if (c.vote && c.vote.n >= 13) h += `<p class="desc" style="margin:10px 0 4px">累積（${c.rounds}回分・${c.vote.n}試合）</p>
+    <table class="t num"><tr><th></th><th>このサイト</th><th>投票率</th>${c.market ? "<th>市場</th>" : ""}</tr>
+    <tr><td>対数損失</td><td>${c.vote.ll_model.toFixed(3)}</td><td>${c.vote.ll.toFixed(3)}</td>${c.market ? `<td>${c.market.ll.toFixed(3)}</td>` : ""}</tr>
+    <tr><td>1位の的中</td><td>${pct(c.vote.hits_model / c.vote.n, 1)}</td><td>${pct(c.vote.hits / c.vote.n, 1)}</td>${c.market ? `<td>${pct(c.market.hits / c.market.n, 1)}</td>` : ""}</tr></table>
+    <p class="desc" style="margin:6px 0 0">${c.vote.ll_model < c.vote.ll ? "累積ではこのサイトの予想が投票率（世間）を上回っています。" : "累積では投票率（世間）のほうが当たっています。投票率を混ぜる重みは学習で自動調整されます。"}</p>`;
+  return h + `</div>`;
+}
 function myTicketsCard(round, kind) {
   const mine = BUY.filter(t => t.round === round && t.kind === kind);
-  if (!mine.length) return "";
-  return `<div class="card"><h3>あなたの購入（${mine.length}件）</h3>${mine.map(t => ticketBlock(t, false)).join("")}</div>`;
+  return mine.length ? `<div class="card"><h3>あなたの購入（${mine.length}件）</h3>${mine.map(t => ticketBlock(t, false)).join("")}</div>` : "";
 }
-
 function reviewView() {
-  const R = D.reviews || [];
-  const L = D.learning || {};
+  const R = D.reviews || [], L = D.learning || {};
   if (!R.length) return `<div class="card"><h3>振り返り</h3><p class="desc">まだ振り返れる回がありません。</p></div>` + lessonCard((L.lessons || [])[0]);
   S.rkind = Math.min(S.rkind, R.length - 1);
   let h = `<div class="ktabs">` + R.map((k, i) => `<button class="${i === S.rkind ? "on" : ""}" data-rk="${i}">${k.kind.replace("mini toto-", "mini ")}</button>`).join("") + `</div>`;
   const V = R[S.rkind], s = V.summary, isG = V.kind === "totoGOAL3";
-  h += `<div class="card hero rv">
-    <div class="ttl"><h2>第${s.round}回 ${V.kind} の結果</h2>${s.reconstructed ? `<span class="dl">当時のデータで再現した予想</span>` : `<span class="dl">締切時点の予想</span>`}</div>
-    <div class="stats num">
-      <div class="stat"><b>${s.hits}/${s.known}</b><span>${isG ? "買い目に入った枠" : "本命的中"}</span></div>
+  h += `<div class="card hero rv"><div class="ttl"><h2>第${s.round}回 ${V.kind} の結果</h2>${s.reconstructed ? `<span class="dl">当時のデータで再現した予想</span>` : `<span class="dl">締切時点の予想</span>`}</div>
+    <div class="stats num"><div class="stat"><b>${s.hits}/${s.known}</b><span>${isG ? "買い目に入った枠" : "本命的中"}</span></div>
       <div class="stat"><b>${s.ticket}</b><span>1,000円の買い目(${s.ticket_units}口)</span></div>
-      <div class="stat"><b>${s.mk_n ? `${s.mk_hits}/${s.mk_n}` : (s.ll != null && s.ll_base != null ? (s.ll < s.ll_base ? "平均より良" : "平均より悪") : "-")}</b><span>${s.mk_n ? "市場の1番人気どおり" : "確率の当てはまり"}</span></div>
-    </div>
+      <div class="stat"><b>${s.mk_n ? `${s.mk_hits}/${s.mk_n}` : (s.ll != null && s.ll_base != null ? (s.ll < s.ll_base ? "平均より良" : "平均より悪") : "-")}</b><span>${s.mk_n ? "市場の1番人気どおり" : "確率の当てはまり"}</span></div></div>
     <div class="htext">${esc(s.summary)}</div>
-    <div class="row" style="margin-top:10px"><button class="hbtn ghost" id="missOnly">${S.missOnly ? "すべて表示" : "外れだけ表示"}</button></div>
-  </div>`;
-  h += myTicketsCard(s.round, V.kind);
+    <div class="row" style="margin-top:10px"><button class="hbtn ghost" id="missOnly">${S.missOnly ? "すべて表示" : "外れだけ表示"}</button></div></div>`;
+  h += benchCard(s) + myTicketsCard(s.round, V.kind);
   const ls = (L.lessons || []).find(x => x.round === s.round && x.kind === V.kind) || (!isG ? (L.lessons || []).find(x => x.round === s.round) : null);
   if (s.complete && !isG) h += lessonCard(ls);
   const rows = V.rows.filter(r => !S.missOnly || r.hit === false);
@@ -820,52 +929,49 @@ function reviewView() {
     if (isG) {
       h += `<div class="card m ${st}"><div class="mh"><span class="no">${r.no}</span>${md(r.date)} ${esc(r.match)}${badge}</div>
         <div class="side" style="margin-top:8px"><span><b style="color:var(--fg);font-size:.88rem">${esc(r.team)}</b> の得点</span>
-        <span>予想 ${r.picks.map(k => `<span class="pk" style="display:inline-grid;background:${C4[k]};width:24px;height:22px;font-size:.75rem">${k === 3 ? "3+" : k}</span>`).join(" ")}
-        → 結果 <b style="font-size:1rem;color:var(--fg)">${r.goals ?? "-"}点</b></span></div>
+        <span>予想 ${r.picks.map(k => `<span class="pk" style="display:inline-grid;background:${C4[k]};width:24px;height:22px;font-size:.75rem">${k === 3 ? "3+" : k}</span>`).join(" ")} → 結果 <b style="font-size:1rem;color:var(--fg)">${r.goals ?? "-"}点</b></span></div>
         ${bar(r.p, ["0","1","2","3+"], C4, r.actual)}${mbar(r.m, C4)}
         ${r.comments ? `<div class="cmt"><b>分析</b><ul>${r.comments.map(c => `<li>${esc(c)}</li>`).join("")}</ul></div>` : ""}</div>`;
     } else {
       const sc = r.score ? r.score.split("-") : null;
       const tg = (r.tags || []).map(t => `<span class="badge b-gray">${esc((L.tag_info || {})[t] || t)}</span>`).join("");
       h += `<div class="card m ${st}"><div class="mh"><span class="no">${r.no}</span>${md(r.date)}${badge}${r.in_ticket && !r.hit ? `<span class="badge b-solid">買い目では的中</span>` : ""}</div>
-        <div class="vs">
-          <div class="tm">${esc(r.home)}<small>予想 <span class="pk" style="display:inline-grid;width:22px;height:22px;font-size:.75rem;background:${pickColor(OUT3[r.pick])}">${OUT3[r.pick]}</span></small></div>
+        <div class="vs"><div class="tm">${esc(r.home)}<small>予想 <span class="pk" style="display:inline-grid;width:22px;height:22px;font-size:.75rem;background:${pickColor(OUT3[r.pick])}">${OUT3[r.pick]}</span></small></div>
           <div class="score num">${sc ? `${sc[0]} - ${sc[1]}` : "- -"}<small>${r.actual != null ? "結果 " + OUT3[r.actual] : ""}</small></div>
-          <div class="tm r">${esc(r.away)}<small>${r.actual != null ? `結果の予想確率 ${pct(r.p_act)}` : ""}</small></div>
-        </div>
+          <div class="tm r">${esc(r.away)}<small>${r.actual != null ? `結果の予想確率 ${pct(r.p_act)}` : ""}</small></div></div>
         ${bar(r.p, ["ホーム","分","アウェイ"], C3, r.actual)}${vbar(r.v, C3)}${mbar(r.m, C3)}
         ${r.m ? `<div class="mline num"><span>市場</span>${r.m.map((x, k) => `<span>${OUT3[k]}: ${pct(x)}</span>`).join("")}</div>` : ""}
-        ${tg ? `<div class="tags">${tg}</div>` : ""}
-        ${r.comments ? `<div class="cmt"><b>なぜ外れたか</b><ul>${r.comments.map(c => `<li>${esc(c)}</li>`).join("")}</ul></div>` : ""}</div>`;
+        ${tg ? `<div class="tags">${tg}</div>` : ""}${r.comments ? `<div class="cmt"><b>なぜ外れたか</b><ul>${r.comments.map(c => `<li>${esc(c)}</li>`).join("")}</ul></div>` : ""}</div>`;
     }
   });
   if (!rows.length) h += `<div class="card"><p class="desc" style="margin:0">外れた試合はありません。</p></div>`;
-  h += `<p class="foot" style="text-align:left">帯の黄色い枠＝実際の結果。点線の細帯＝市場（WINNERのオッズ）。灰色のラベル＝外れの原因の候補。</p>`;
-  return h;
+  return h + `<p class="foot" style="text-align:left">帯の黄色い枠＝実際の結果（試合終了後の確定スコア）。点線の細帯＝市場（WINNERのオッズ）。灰色のラベル＝外れの原因の候補。</p>`;
 }
-
 function learnCard() {
   const L = D.learning; if (!L) return "";
-  const ic = {"採用":"b-ok","除外":"b-ng","見送り":"b-gray","重点検証":"b-close","調整":"b-val","開始":"b-gray"};
-  return `<div class="card"><h3>学習の記録</h3>
-    <ul class="hist">${L.history.map(x => `<li><span class="badge ${ic[x.event] || "b-gray"}" style="height:fit-content;white-space:nowrap">${x.event}</span><span>${esc(x.detail)}<small>${x.at}${x.round ? `・第${x.round}回の振り返り後` : ""}</small></span></li>`).join("") || "<li>まだ記録はありません</li>"}</ul></div>`;
+  const ic = {"採用":"b-ok","除外":"b-ng","見送り":"b-gray","重点検証":"b-close","調整":"b-val","開始":"b-gray","候補追加":"b-close"};
+  return `<div class="card"><h3>学習の記録</h3><ul class="hist">${(L.history || []).map(x => `<li><span class="badge ${ic[x.event] || "b-gray"}" style="height:fit-content;white-space:nowrap">${x.event}</span><span>${esc(x.detail)}<small>${x.at}${x.round ? `・第${x.round}回の振り返り後` : ""}</small></span></li>`).join("") || "<li>まだ記録はありません</li>"}</ul></div>`;
 }
 
 // ================= チーム =================
 function teamsView() {
   const lgs = ["all", ...new Set(D.ratings.map(r => r.lg).filter(x => x !== "-"))].sort();
-  const q = S.q.trim();
-  const rows = D.ratings.filter(r => (S.lg === "all" || r.lg === S.lg) && (!q || r.team.includes(q)));
-  const mx = Math.max(...D.ratings.map(r => r.att)), mxd = Math.max(...D.ratings.map(r => r.def));
-  let h = `<div class="card"><h3>チーム力ランキング</h3><p class="desc">Elo＝総合的な強さ。攻撃＝得点の倍率、守備＝失点の倍率（小さいほど堅い）。ずれ＝最近『予想より何勝点多く取っているか』。</p>
+  const q = S.q.trim(), sort = S.tsort || "elo";
+  let rows = D.ratings.filter(r => (S.lg === "all" || r.lg === S.lg) && (!q || r.team.includes(q)));
+  const key = {elo: r => -r.elo, gf: r => -(r.gf5 ?? 0), ga: r => (r.ga5 ?? 99), diff: r => -((r.gf5 ?? 0) - (r.ga5 ?? 0))}[sort];
+  rows = [...rows].sort((a, b) => key(a) - key(b));
+  let h = `<div class="card"><h3>チーム一覧</h3><p class="desc">Elo＝総合的な強さ。得点・失点＝直近5試合の合計（全大会）、平均＝直近10試合の1試合平均。ずれ＝最近『予想より何勝点多く取っているか』。チーム名をタップで直近5試合の結果。</p>
     <div class="chips" id="lgchips">${lgs.map(l => `<button data-lg="${l}" class="${S.lg === l ? "on" : ""}">${l === "all" ? "すべて" : l}</button>`).join("")}</div>
+    <div class="chips" id="tsort">${[["elo","強さ順"],["gf","得点が多い順"],["ga","失点が少ない順"],["diff","得失点差順"]].map(([k, t]) => `<button data-s="${k}" class="${sort === k ? "on" : ""}">${t}</button>`).join("")}</div>
     <input class="search" id="q" placeholder="チーム名で検索" value="${esc(S.q)}">
-    <table class="t num"><tr><th>#</th><th style="text-align:left">チーム</th><th>Elo</th><th>攻撃</th><th>守備</th><th>ずれ</th></tr>`;
+    <table class="t num"><tr><th>#</th><th style="text-align:left">チーム</th><th>Elo</th><th>得点<br>直近5</th><th>失点<br>直近5</th><th>平均<br>得-失</th><th>ずれ</th></tr>`;
   rows.forEach(r => {
-    h += `<tr><td style="color:var(--sub)">${S.lg === "all" ? r.lg + "-" : ""}${r.rank}</td><td style="text-align:left;font-weight:700">${esc(r.team)}</td><td>${r.elo}</td>
-      <td><div style="display:flex;align-items:center;gap:5px;justify-content:flex-end">${r.att.toFixed(2)}<div class="mini" style="width:34px"><i style="width:${r.att / mx * 100}%;background:var(--c1)"></i></div></div></td>
-      <td><div style="display:flex;align-items:center;gap:5px;justify-content:flex-end">${r.def.toFixed(2)}<div class="mini" style="width:34px"><i style="width:${Math.min(100, (1 - r.def / mxd) * 100 + 15)}%;background:var(--ok)"></i></div></div></td>
+    const op = open.has("team" + r.team);
+    h += `<tr data-team="${esc(r.team)}" style="cursor:pointer"><td style="color:var(--sub)">${S.lg === "all" ? r.lg + "-" : ""}${r.rank}</td><td style="text-align:left;font-weight:700">${esc(r.team)}</td><td>${r.elo}</td>
+      <td style="color:var(--ok);font-weight:700">${r.gf5 ?? "-"}</td><td style="color:var(--ng);font-weight:700">${r.ga5 ?? "-"}</td>
+      <td>${r.gf10 != null ? `${r.gf10.toFixed(1)}-${r.ga10.toFixed(1)}` : "-"}</td>
       <td style="color:${(r.resid || 0) > .2 ? "var(--ok)" : (r.resid || 0) < -.2 ? "var(--ng)" : "inherit"}">${r.resid != null ? sgn(r.resid) : "-"}</td></tr>`;
+    if (op) h += `<tr class="tr-x"><td></td><td colspan="6" style="text-align:left"><div class="trec">${(r.rec || []).map(x => `<span>${x.d} ${x.ha} ${esc(x.opp)} <b class="${x.gf > x.ga ? "w" : x.gf < x.ga ? "l" : "d"}">${x.gf}-${x.ga}</b></span>`).join("") || "記録なし"}</div></td></tr>`;
   });
   return h + `</table>${rows.length ? "" : `<p class="desc">該当なし</p>`}</div>`;
 }
@@ -876,20 +982,16 @@ function marketCard() {
   const pr = Math.min(1, (mk.n || 0) / (mk.need || 80));
   let h = `<div class="card"><h3>直前情報（WINNERのオッズ・出場停止）</h3>
     <p class="desc">WINNERのスコア別オッズは試合開始10分前まで動く『市場の予想』。全Ｊリーグ試合で記録し、結果と照らして予想に混ぜる重みを学習します。</p>
-    <div class="status num">
-      <div><span>オッズを記録した試合</span><b>${mk.rec || 0}</b><span>うち結果あり ${mk.n || 0}</span></div>
-      <div><span>予想への反映</span><b>${mk.a ? `重み ${mk.a}` : "まだ反映なし"}</b><span>${mk.a ? `得点予想は重み ${mk.ag}` : `${mk.need}試合で検証開始`}</span></div>
-    </div>
+    <div class="status num"><div><span>オッズを記録した試合</span><b>${mk.rec || 0}</b><span>うち結果あり ${mk.n || 0}</span></div>
+      <div><span>予想への反映</span><b>${mk.a ? `重み ${mk.a}` : "まだ反映なし"}</b><span>${mk.a ? `得点予想は重み ${mk.ag}` : `${mk.need || 80}試合で検証開始`}</span></div></div>
     <div class="prog"><i style="width:${pr * 100}%"></i></div>
-    <p class="desc" style="margin:0 0 8px">学習開始まで ${mk.n || 0}/${mk.need} 試合。出場停止の記録 ${L.susp_n || 0}件（補正『出場停止』として毎回検証）。</p>`;
+    <p class="desc" style="margin:0 0 8px">学習開始まで ${mk.n || 0}/${mk.need || 80} 試合。出場停止の記録 ${L.susp_n || 0}件。</p>`;
   if (ev && ev.n) h += `<table class="t num"><tr><th>比較（${ev.n}試合）</th><th>対数損失</th><th>RPS</th><th>本命的中</th></tr>
     <tr><td>このサイトの予想</td><td>${ev.ll_model.toFixed(3)}</td><td>${ev.rps_model.toFixed(3)}</td><td>${pct(ev.acc_model, 1)}</td></tr>
     <tr><td>市場（直前）</td><td>${ev.ll_market.toFixed(3)}</td><td>${ev.rps_market.toFixed(3)}</td><td>${pct(ev.acc_market, 1)}</td></tr>
-    <tr><td>市場（記録開始時）</td><td>${ev.ll_first.toFixed(3)}</td><td>-</td><td>-</td></tr></table>
-    <p class="desc" style="margin:6px 0 0">数値は小さいほど良い（本命的中は大きいほど良い）。</p>`;
+    <tr><td>市場（記録開始時）</td><td>${ev.ll_first.toFixed(3)}</td><td>-</td><td>-</td></tr></table>`;
   return h + `</div>`;
 }
-
 function modelView() {
   const L = D.learning;
   const best = D.backtest.reduce((a, b) => b.ll < a.ll ? b : a);
@@ -899,23 +1001,21 @@ function modelView() {
   const lvCls = {"確定":"b-ng","監視中":"b-close"};
   const tr = (L.track || []).filter(t => t.kind === "toto" && t.known);
   const fd = (L.findings || []), fa = (L.findings_after || []);
-  let h = marketCard() + `<div class="card"><h3>診断：予想が外れやすい傾向</h3>
+  let h = `<div class="card"><h3>更新の状況</h3><div class="status num">
+      <div><span>最後の更新</span><b>${ago(D.updated)}</b><span>${D.mode === "quick" ? "クイック（投票率・オッズ・確定結果）" : "フル（取り直し＋学習）"}</span></div>
+      <div><span>最後のフル更新</span><b>${D.full_at ? ago(D.full_at) : "-"}</b><span>試合日は3時間ごと＋試合終了ごと</span></div></div>
+    <p class="desc" style="margin:8px 0 0">試合日は15分ごとに投票率・WINNERのオッズ・出場停止・確定した結果を反映します（GitHub の混雑で数分遅れることがあります）。このページは開いている間5分ごとに新しいデータを確認します。</p></div>`;
+  h += marketCard() + `<div class="card"><h3>診断：予想が外れやすい傾向</h3>
     <p class="desc">過去全試合の答え合わせ＋toto対象試合の外れの記録（${L.ledger_n}試合、うち締切時点の予想 ${L.ledger_real}試合）から、予想と実際のずれを種類別に調べた結果。</p>
     ${fd.length ? fd.map(f => `<div class="side" style="align-items:flex-start"><span style="color:var(--fg)">${esc(f.text)}</span><span class="badge ${lvCls[f.level] || "b-gray"}">${f.level}</span></div>`).join("") : "<p class='desc' style='margin:0'>目立った偏りは見つかっていません。</p>"}
-    ${fa.length ? `<p class="desc" style="margin:10px 0 4px">補正後もまだ残っている偏り</p>` + fa.map(f => `<div class="side"><span>${esc(f.text)}</span><span class="badge ${lvCls[f.level] || "b-gray"}">${f.level}</span></div>`).join("") : ""}
-  </div>
-  <div class="card"><h3>補正・情報の一覧</h3>
-    <p class="desc">時間順の答え合わせで、対数損失とRPSが両方改善したものだけ採用。数値は採用による対数損失の改善幅。</p>
+    ${fa.length ? `<p class="desc" style="margin:10px 0 4px">補正後もまだ残っている偏り</p>` + fa.map(f => `<div class="side"><span>${esc(f.text)}</span><span class="badge ${lvCls[f.level] || "b-gray"}">${f.level}</span></div>`).join("") : ""}</div>
+  <div class="card"><h3>補正・情報の一覧</h3><p class="desc">時間順の答え合わせで、対数損失とRPSが両方改善したものだけ採用。数値は採用による対数損失の改善幅。</p>
     ${L.features.map(f => `<div class="feat"><b>${f.name}</b><span class="badge ${stCls[f.status] || "b-gray"}">${f.status}</span>
-      <p>${f.desc}${f.gain != null ? `　<span class="num">効果 ${f.gain >= 0 ? "+" : ""}${f.gain.toFixed(4)}</span>` : ""}${f.since ? `・第${f.since}回の振り返り後に採用` : ""}${f.key === "vote" ? `・学習データ ${L.vote.n}/${L.vote.need}試合${L.vote.b ? `・重み${L.vote.b}` : ""}` : ""}</p></div>`).join("")}
-  </div>`;
+      <p>${f.desc}${f.gain != null ? `　<span class="num">効果 ${f.gain >= 0 ? "+" : ""}${f.gain.toFixed(4)}</span>` : ""}${f.since ? `・第${f.since}回の振り返り後に採用` : ""}</p></div>`).join("")}</div>`;
   const lessons = (L.lessons || []).slice(1);
   if (lessons.length) h += `<details class="card"><summary style="font-size:.9rem;font-weight:700">過去の回から学んだこと（${lessons.length}回分）</summary>${lessons.map(lessonCard).join("")}</details>`;
-  if (tr.length) {
-    h += `<div class="card"><h3>回ごとの成績（toto）</h3><p class="desc">本命の的中数の推移。</p>
-      <div class="track">${tr.map(t => `<div><span class="num">${t.hits}/${t.known}</span><i style="height:${t.hits / t.known * 70}%;background:${t.ll != null && t.ll_base != null && t.ll < t.ll_base ? "var(--ok)" : "var(--acc)"}"></i><span>${t.round}${t.reconstructed ? "*" : ""}</span></div>`).join("")}</div>
+  if (tr.length) h += `<div class="card"><h3>回ごとの成績（toto）</h3><div class="track">${tr.map(t => `<div><span class="num">${t.hits}/${t.known}</span><i style="height:${t.hits / t.known * 70}%;background:${t.ll != null && t.ll_base != null && t.ll < t.ll_base ? "var(--ok)" : "var(--acc)"}"></i><span>${t.round}${t.reconstructed ? "*" : ""}</span></div>`).join("")}</div>
       <p class="desc" style="margin-top:6px">緑＝確率の当てはまりが平均より良かった回。*＝当時のデータで再現した予想。</p></div>`;
-  }
   h += learnCard();
   const bt = D.by_tier || {};
   h += `<div class="card"><h3>予想の答え合わせ（時間順の検証）</h3><p class="desc">${D.test}＋toto対象試合を、それ以前のデータだけで予想した成績。</p>
@@ -925,16 +1025,13 @@ function modelView() {
     ${Object.entries(bt).map(([k, m]) => `<tr><td>${k}</td><td>${pct(m.draw_pred, 1)} / ${pct(m.draw_act, 1)}</td><td>${pct(m.acc, 1)}</td><td>${m.rps.toFixed(3)}</td></tr>`).join("")}</table>` : ""}</div>
   <div class="card"><h3>確率の当てはまり</h3><p class="desc">青い帯＝表示した確率、オレンジの線＝実際に当たった割合。</p>
     <div class="cal num">${D.calib.map(c => `<span>${c.band}</span><div class="calbar"><i style="width:${c.pred * 100}%"></i><b style="left:calc(${c.act * 100}% - 1px)"></b></div><span style="text-align:right">${c.n}試合</span>`).join("")}</div></div>
-  <div class="card"><h3>データの状態</h3>
-    <div class="status num">
+  <div class="card"><h3>データの状態</h3><div class="status num">
       <div><span>最新の試合結果</span><b style="color:${fresh[1]}">${D.res_to}</b><span>${D.lag}日前・${fresh[0]}</span></div>
       <div><span>学習データ</span><b>${D.n_res.toLocaleString()}試合</b><span>${D.res_from}〜</span></div>
       <div><span>ホームの得点倍率</span><b>${D.home_adv}倍</b><span>ホームが有利な度合い</span></div>
-      <div><span>モデルの配分</span><b>ポアソン${pct(D.w_poi)}</b><span>残りはElo</span></div>
-    </div>
+      <div><span>モデルの配分</span><b>ポアソン${pct(D.w_poi)}</b><span>残りはElo</span></div></div>
     <div class="spark">${D.monthly.map(m => `<div title="${m[0]}: ${m[1]}試合" style="height:${m[1] / mm * 100}%"></div>`).join("")}</div>
-    <div class="sparkx"><span>${D.monthly[0]?.[0] ?? ""}</span><span>月別の試合数</span><span>${D.monthly.at(-1)?.[0] ?? ""}</span></div>
-  </div>
+    <div class="sparkx"><span>${D.monthly[0]?.[0] ?? ""}</span><span>月別の試合数</span><span>${D.monthly.at(-1)?.[0] ?? ""}</span></div></div>
   <div class="card"><details><summary style="font-size:.85rem">更新ログ</summary><pre class="log">${esc(D.logs.join("\n"))}</pre></details></div>`;
   return h;
 }
@@ -947,6 +1044,9 @@ function bind() {
   document.querySelectorAll(".m[data-id]").forEach(c => c.onclick = () => { const id = c.dataset.id;
     open.has(id) ? open.delete(id) : open.add(id); c.classList.toggle("open"); });
   document.querySelectorAll("#lgchips button").forEach(b => b.onclick = () => { S.lg = b.dataset.lg; save(); render(); });
+  document.querySelectorAll("#tsort button").forEach(b => b.onclick = () => { S.tsort = b.dataset.s; save(); render(); });
+  document.querySelectorAll("tr[data-team]").forEach(t => t.onclick = () => { const id = "team" + t.dataset.team;
+    open.has(id) ? open.delete(id) : open.add(id); render(); });
   const q = $("#q"); if (q) q.oninput = e => { S.q = e.target.value; const pos = e.target.selectionStart; render(); const n = $("#q"); n.focus(); n.setSelectionRange(pos, pos); };
   const mo = $("#missOnly"); if (mo) mo.onclick = () => { S.missOnly = !S.missOnly; save(); render(); };
   const ts = $("#toSheet"); if (ts) ts.onclick = () => { S.view = S.view === "sheet" ? "pred" : "sheet"; save(); render(); };
