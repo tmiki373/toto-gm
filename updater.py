@@ -8,10 +8,7 @@ GitHub Actions から `python updater.py` で実行する。
   FORCE_REFRESH : 1 なら過去の試合結果を全シーズン取り直す
 
 v8.2: build_site.py（サイト出力）と benchmark.py（実力の測定）をこのファイルに集約
-  ・実力の測定は、手動ツールをやめ、フル更新のたびに自動で累積集計する（実力スコア）。
-    シミュレーションでは toto対象試合（1回13試合）だけでは40回分でも差を見分けられる確率が33%しかなく、
-    Ｊリーグ全試合（WINNERの記録）で約2,000試合が必要だったため、全試合の記録を主に使い、
-    試合数が足りないうちは「判定保留」と表示する。
+  ・実力の測定は、フル更新のたびに自動で累積集計する（実力スコア）。
   ・不具合修正: 過去データのない試合（海外など）が、振り返りの比較と学習用の記録に混ざっていた
 v8.1: 発表されている回をすべて予想する（同時に販売中の回・海外の回を含む）
 """
@@ -199,7 +196,7 @@ def undo_premature(state, log=print):
 
 
 def prune_ledger(state, res, log=print):
-    """v8.2: 過去データのないチーム（海外など）の試合を、学習用の記録から外す"""
+    """過去データのないチーム（海外など）の試合を、学習用の記録から外す"""
     teams = set(res["home"]) | set(res["away"])
     led = state.get("ledger", [])
     keep = [x for x in led if x.get("home") in teams and x.get("away") in teams]
@@ -407,7 +404,7 @@ def _ll(p, a):
 
 
 def bench_round(kind, rv, entry):
-    """1回分の比較（このサイト・投票率・市場）。過去データのない試合は除く（このサイトの予想ではないため）"""
+    """1回分の比較（このサイト・投票率・市場）。過去データのない試合は除く"""
     if kind == "totoGOAL3":
         return None
     arows = (entry or {}).get("rows", [])
@@ -479,7 +476,7 @@ def do_reviews(state, card, rc, res, reviewed, lg):
 
 
 # =============================================================================
-# v8.2: 実力スコア（旧 benchmark.py を自動の累積集計に）
+# 実力スコア（フル更新のたびに自動で累積集計）
 # =============================================================================
 def _norm3(x):
     x = np.clip(np.asarray(x, float), 1e-6, None)
@@ -692,7 +689,7 @@ def refresh(force_results=False, password=None, log=print, mode="full"):
         try:
             sc = scorecard(state, res, lg)
             L["scorecard"] = sc
-            if new_reviews:                      # 回の結果がそろったときだけ学習の記録に残す
+            if new_reviews:
                 L.setdefault("history", []).append({"at": sc["at"], "round": None, "event": "実力スコア",
                                                     "detail": scorecard_text(sc)})
         except Exception:
@@ -848,7 +845,6 @@ def to_payload(snap):
             st = "記録中"
         feats.append({"key": k, "name": name, "desc": desc, "status": st, "gain": L["scores"].get(k),
                       "since": L["adopted_at"].get(k)})
-    # 実力スコアは『診断』の先頭に出す（index.html を変えずに表示するため）
     findings = list(L.get("findings", []))
     sc = L.get("scorecard")
     if sc:
@@ -880,12 +876,6 @@ def to_payload(snap):
                    "lag": (E.now_jst().date() - last.date()).days,
                    "monthly": [[k, int(v)] for k, v in by_month.tail(18).items()],
                    "home_adv": f(math.exp(M["poisson"].home_adv), 2), "w_poi": f(M["w"], 2)})
-
-
-def patch_html(html):
-    """タブの表示名を『種類＋回』にする"""
-    return html.replace('${k.kind.replace("mini toto-", "mini ")}</button>',
-                        '${k.label || k.kind.replace("mini toto-", "mini ")}</button>')
 
 
 def check_files():
@@ -928,10 +918,7 @@ def main():
     OUT.mkdir(exist_ok=True)
     (OUT / "data.json").write_text(json.dumps(R.encrypt(payload, pw)), encoding="utf-8")
     (OUT / "state.json").write_text(json.dumps(R.encrypt(snap["state"], pw)), encoding="utf-8")
-    src = ROOT / "web" / "index.html"
-    if src.exists():
-        (OUT / "index.html").write_text(patch_html(src.read_text(encoding="utf-8")), encoding="utf-8")
-    for fn in ["manifest.webmanifest", "icon.svg"]:
+    for fn in ["index.html", "manifest.webmanifest", "icon.svg"]:
         p = ROOT / "web" / fn
         if p.exists():
             shutil.copy(p, OUT / fn)

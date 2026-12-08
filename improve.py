@@ -1,22 +1,20 @@
 # -*- coding: utf-8 -*-
 """
-予想モデルの改善（engine.py / review.py / learning.py は変更せずに適用）   v7.5
+予想モデルの改善（engine.py / review.py / learning.py は変更せずに適用）   v8
 
-v7.3（第1674回 11/25 平日開催の分析から）
-  1) 休養日数に ACL・天皇杯などの試合を反映
-  2) 平日開催の補正（引き分け・ホーム有利）を検討要素に追加
-  3) mini toto の投票率を mini toto 自身のページから取得
-v7.4
-  4) ホーム・アウェイ別の得意不得意（チームごとの予想とのずれ）
-v7.5
-  5) 得点・失点の調子（ゴールベースのずれ）
-     勝点のずれは引き分け1つで大きく揺れるため、『期待得点との差（得点）』『期待失点との差（失点）』を
-     試合順に積み上げ、攻撃と守備の調子を別々に追う。補正候補「得点・失点の調子」。
-  6) 直近の得点環境（引き分け）
-     両チームの直近5試合の合計得点（得点＋失点）が少ないほど引き分けを多めに見る。
-     モデルの期待得点（長期の実力）とは別に、最近ロースコアの試合が続いているかを見る。
-  7) 各チームの直近の得点・失点（表示用）
+v8: 補正の選び方を変更（guard.py）。検討要素はここで計算するが、使うかどうかは guard.py が
+    『いま使っているモデルより確かに良い』と示されたときだけ決める（改悪を防ぐ）
+
+v7.3〜v7.6 で追加した検討要素・情報
+  ・休養日数に ACL・天皇杯などの試合を反映
+  ・平日開催の補正（引き分け・ホーム有利）
+  ・mini toto の投票率を mini toto 自身のページから取得
+  ・ホーム・アウェイ別の得意不得意
+  ・得点・失点の調子、直近の得点環境
+  ・各チームの直近の得点・失点（表示用）
+  ・終盤の引き分け、格下ホームの粘り、投票の直前の偏り
 """
+import copy
 import re
 from bisect import bisect_left
 from pathlib import Path
@@ -28,9 +26,11 @@ import engine as E
 
 OTHER_RE = "ACL|AFC|アジア|天皇杯|クラブワールド|スーパーカップ|チャンピオンズ"
 MINI_COMMODITY = {"mini toto-A組": "06", "mini toto-B組": "07"}
-NEW_FEATS = ["midweek_draw", "midweek_home", "venue_diff", "goal_form_diff", "recent_low"]
+NEW_FEATS = ["midweek_draw", "midweek_home", "venue_diff", "goal_form_diff", "recent_low",
+             "late_draw", "home_dog", "vote_shift"]
 VENUE_DECAY, VENUE_PRIOR = 0.93, 6.0
 GOAL_DECAY, GOAL_PRIOR = 0.85, 3.0
+LATE_PROG = 0.85
 
 HOLIDAYS = {
     "2025-01-01", "2025-01-13", "2025-02-11", "2025-02-23", "2025-02-24", "2025-03-20", "2025-04-29",
@@ -44,10 +44,11 @@ HOLIDAYS = {
     "2027-10-11", "2027-11-03", "2027-11-23",
 }
 
-SCHED = {}                                        # チーム → 他大会の試合日
-VENUE = {"h": {}, "a": {}, "asof": None}          # チーム → ホーム/アウェイでの『予想とのずれ』（最新）
-GOALF = {"att": {}, "def": {}, "asof": None}      # チーム → 得点/失点の『期待との差』（最新）
-RECENT = {}                                       # チーム → 直近の試合 [{d, opp, ha, gf, ga}]（新しい順）
+SCHED = {}
+VENUE = {"h": {}, "a": {}, "asof": None}
+GOALF = {"att": {}, "def": {}, "asof": None}
+RECENT = {}
+VSHIFT = {}
 
 
 def is_midweek(d):
@@ -56,8 +57,6 @@ def is_midweek(d):
 
 
 def export_state():
-    """クイック更新用にスナップショットへ保存する値"""
-    import copy
     return copy.deepcopy({"SCHED": SCHED, "VENUE": VENUE, "GOALF": GOALF})
 
 
@@ -124,7 +123,7 @@ def last_other(team, before):
 
 
 # =============================================================================
-# チームごとの『ずれ』の積み上げ
+# チームごとの『ずれ』
 # =============================================================================
 def venue_residuals(home, away, y, P):
     S = {"h": {}, "a": {}}; W = {"h": {}, "a": {}}
@@ -142,7 +141,6 @@ def venue_residuals(home, away, y, P):
 
 
 def goal_residuals(home, away, hg, ag, lh, la):
-    """攻撃のずれ（得点−期待得点）と守備のずれ（失点−期待失点）。期待得点が分からない試合は飛ばす"""
     S = {"att": {}, "def": {}}; W = {"att": {}, "def": {}}
     val = lambda s, t: S[s].get(t, 0.0) / (W[s].get(t, 0.0) + GOAL_PRIOR)  # noqa
     n = len(home)
@@ -161,7 +159,6 @@ def goal_residuals(home, away, hg, ag, lh, la):
 
 
 def recent_totals(res):
-    """各試合の試合前の、両チームの直近5試合の平均合計得点（得点＋失点）"""
     r = res.reset_index(drop=True)
     tot = (r["hg"] + r["ag"]).to_numpy(float)
     long = pd.concat([pd.DataFrame({"i": r.index, "s": 0, "team": r["home"], "date": r["date"], "t": tot}),
@@ -175,7 +172,6 @@ def recent_totals(res):
 
 
 def build_recent(res, n=10):
-    """表示用：各チームの直近 n 試合（新しい順）"""
     RECENT.clear()
     r = res.sort_values("date")
     for side, other, gf, ga, ha in (("home", "away", "hg", "ag", "H"), ("away", "home", "ag", "hg", "A")):
@@ -202,6 +198,41 @@ def recent_stats(team, before=None):
             "n10": len(x10), "gf10": round(s(x10, "gf") / max(len(x10), 1), 2),
             "ga10": round(s(x10, "ga") / max(len(x10), 1), 2),
             "cs5": sum(1 for x in x5 if x["ga"] == 0), "fts5": sum(1 for x in x5 if x["gf"] == 0)}
+
+
+# =============================================================================
+# 投票率の動き（販売期間中の推移）
+# =============================================================================
+def load_vote_shift(state, card=None, log=print):
+    VSHIFT.clear()
+    arch = state.get("archive", {})
+    n = 0
+    for key, tr in (state.get("vote_track") or {}).items():
+        if not tr or len(tr) < 2:
+            continue
+        a, b = np.array(tr[0]["v"], float), np.array(tr[-1]["v"], float)
+        if a.shape != b.shape or a.ndim != 2:
+            continue
+        e = arch.get(key)
+        rows = e.get("rows", []) if e else []
+        if not rows and card is not None and len(card):
+            rnd = int(key.split("|")[0])
+            g = card[(card["kind"] == "toto") & (card["round"] == rnd)].sort_values("no")
+            rows = [{"date": str(d), "home": h, "away": aw} for d, h, aw in zip(g["date"], g["home"], g["away"])]
+        for i, r in enumerate(rows):
+            if i >= len(a):
+                break
+            k = (str(r["date"])[:10], E.to_short(r["home"]), E.to_short(r["away"]))
+            VSHIFT[k] = (b[i] - a[i]).tolist()
+            n += 1
+    log(f"投票率の動き: {n}試合分（検討要素『投票の直前の偏り』に使用）")
+    return n
+
+
+def _vshift(d, h, a):
+    d = pd.Timestamp(d).strftime("%Y-%m-%d")
+    v = VSHIFT.get((d, h, a))
+    return v if v else [0.0, 0.0, 0.0]
 
 
 # =============================================================================
@@ -249,6 +280,10 @@ def install(log=print):
         X["venue_diff"] = np.clip(E._fcol(F, "venue_h", n) - E._fcol(F, "venue_a", n), -2, 2)
         X["goal_form_diff"] = np.clip(E._fcol(F, "gform_h", n) - E._fcol(F, "gform_a", n), -2, 2)
         X["recent_low"] = np.clip(2.6 - (E._fcol(F, "rtot_h", n) + E._fcol(F, "rtot_a", n)) / 2, -2, 2)
+        prog = E._fcol(F, "prog", n)
+        X["late_draw"] = (prog >= LATE_PROG).astype(float)
+        X["home_dog"] = np.clip(P[:, 2] - P[:, 0], 0, 1)
+        X["vote_shift"] = np.clip(E._fcol(F, "vs_h", n) - E._fcol(F, "vs_a", n), -0.5, 0.5) * 2
         return X
 
     def train(res, today=None, hp=None, log=print):
@@ -266,6 +301,9 @@ def install(log=print):
         o["F"]["gform_h"], o["F"]["gform_a"] = gh, ga
         th, ta = recent_totals(res.sort_values("date").reset_index(drop=True))
         o["F"]["rtot_h"], o["F"]["rtot_a"] = th[-n:], ta[-n:]
+        vs = [_vshift(d, h, a) for d, h, a in zip(o["dates"], o["home"], o["away"])]
+        o["F"]["vs_h"] = np.array([v[0] for v in vs], float)
+        o["F"]["vs_a"] = np.array([v[2] for v in vs], float)
         asof = pd.Timestamp(o["dates"].max())
         VENUE.update(h=last["h"], a=last["a"], asof=asof)
         GOALF.update(att=glast["att"], **{"def": glast["def"]}, asof=asof)
@@ -276,13 +314,15 @@ def install(log=print):
         F = _orig["features"](self, h, a, md, *args, **kw)
         F["midweek"] = is_midweek(md)
         cur = VENUE["asof"] is not None and pd.Timestamp(md) >= VENUE["asof"] - pd.Timedelta(days=3)
-        F["venue_h"] = VENUE["h"].get(h, 0.0) if cur else 0.0      # 過去の回の再現には最新の値を使わない
+        F["venue_h"] = VENUE["h"].get(h, 0.0) if cur else 0.0
         F["venue_a"] = VENUE["a"].get(a, 0.0) if cur else 0.0
         g = lambda t: GOALF["att"].get(t, 0.0) - GOALF["def"].get(t, 0.0)  # noqa
         F["gform_h"] = g(h) if cur else 0.0
         F["gform_a"] = g(a) if cur else 0.0
         F["rtot_h"] = rt(h, md)
         F["rtot_a"] = rt(a, md)
+        v = _vshift(md, h, a)
+        F["vs_h"], F["vs_a"] = float(v[0]), float(v[2])
         return F
 
     def rt(team, md):
@@ -298,24 +338,49 @@ def install(log=print):
     E.FEAT_INFO["goal_form_diff"] = ("得点・失点の調子",
                                      "最近の得点が期待得点を上回る（失点が期待を下回る）チームを有利に見る")
     E.FEAT_INFO["recent_low"] = ("直近の得点環境", "両チームの直近5試合が少ない得点で推移していると引き分けを多めに見る")
-    for f in ("midweek_draw", "recent_low"):
+    E.FEAT_INFO["late_draw"] = ("終盤の引き分け", "シーズン最終盤（進み具合85%以上）の試合の引き分けの出やすさを補正")
+    E.FEAT_INFO["home_dog"] = ("格下ホームの粘り", "アウェイが本命の試合ほど、ホーム側（勝ち・引き分け）に確率を戻す")
+    E.FEAT_INFO["vote_shift"] = ("投票の直前の偏り",
+                                 "販売期間中に投票が大きく動いた方向が当たるか外れるかを学習して反映")
+    for f in ("midweek_draw", "recent_low", "late_draw"):
         if f not in E.DRAW_FEATS:
             E.DRAW_FEATS.append(f)
-    for f in ("midweek_home", "venue_diff", "goal_form_diff"):
+    for f in ("midweek_home", "venue_diff", "goal_form_diff", "home_dog", "vote_shift"):
         if f not in E.SIDE_FEATS:
             E.SIDE_FEATS.append(f)
     for f in NEW_FEATS:
         if f not in E.STACK_FEATS:
             E.STACK_FEATS.append(f)
     for k, v in (("midweek", 0.0), ("venue_h", 0.0), ("venue_a", 0.0), ("gform_h", 0.0), ("gform_a", 0.0),
-                 ("rtot_h", 2.6), ("rtot_a", 2.6)):
+                 ("rtot_h", 2.6), ("rtot_a", 2.6), ("vs_h", 0.0), ("vs_a", 0.0)):
         if k not in E.F_KEYS:
             E.F_KEYS.append(k)
         E.F_DEFAULT[k] = v
     E.COMMODITY.update(MINI_COMMODITY)
 
+    # v8: 学習のあとに『改悪を防ぐ仕組み』（guard.py）で使う補正を決め直す
+    import guard as GD
+    import learning as LRN
+    _orig["update"] = LRN.update
+
+    def update(state, M, new_reviews, log=print, res=None):
+        L = _orig["update"](state, M, new_reviews, log=log, res=res)
+        try:
+            P, F, y, w, _src = LRN.training_set(M, state)
+            GD.apply(state, L, M, P, F, y, w, log)
+        except Exception as e:  # noqa
+            log(f"補正の選び直しで失敗（これまでの補正のまま続行）: {e}")
+        return L
+
+    LRN.update = update
+
 
 def prepare_learning(state, log=print):
+    """updater.py から load_state の直後に呼ばれる。投票率の動きもここで読み込む"""
+    try:
+        load_vote_shift(state, log=log)
+    except Exception as e:  # noqa
+        log(f"投票率の動きの読み込みに失敗（続行）: {e}")
     L = state.get("learning")
     if not L:
         return

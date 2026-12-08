@@ -1,10 +1,9 @@
 # -*- coding: utf-8 -*-
 """
-15分ごとに起動され、今回どの更新をするかを決める（GitHub Actions 用）   v7.5
+15分ごとに起動され、今回どの更新をするかを決める（GitHub Actions 用）
   試合日 : 15分ごとに quick（投票率・オッズ・確定結果）
            3時間ごと、または前回のフル更新のあとに試合が終わっていれば full（学習も更新）
-  それ以外: 1時間ごとに full
-  深夜1〜7時: 試合がなければ 3時間ごと
+  それ以外: 1時間ごとに full（深夜1〜7時は3時間ごと）
 結果は GITHUB_OUTPUT に mode=full|quick|skip で書き出す。
 """
 import json
@@ -27,7 +26,6 @@ def decide(now, meta, event):
     la = datetime.fromisoformat(meta.get("last_any") or meta["last_full"])
     kos = [datetime.fromisoformat(k) for k in meta.get("kickoffs", [])]
     today = [k for k in kos if k.date() == now.date()]
-    # 試合日：最初のキックオフ6時間前〜最後の試合終了2時間後
     if today:
         start = min(today) - timedelta(hours=6)
         end = max(today) + timedelta(minutes=MATCH_MIN + 120)
