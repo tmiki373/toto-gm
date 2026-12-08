@@ -111,8 +111,6 @@ tr.rrow td{padding:0 3px 7px}
 .mbar{display:flex;height:6px;border-radius:4px;overflow:hidden;margin-top:3px;opacity:.85;outline:1px dashed rgba(14,116,144,.7);outline-offset:1px}
 .legend3{display:flex;justify-content:space-between;font-size:.68rem;color:var(--sub);margin-top:5px;gap:4px}
 .legend3 .val{color:var(--val);font-weight:700}
-.mline{display:flex;justify-content:space-between;font-size:.66rem;color:#0e7490;margin-top:2px}
-@media(prefers-color-scheme:dark){.mline{color:#67e8f9}}
 .more{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px;display:none;font-size:.78rem}
 .m.open .more{display:block}
 .kv{display:grid;grid-template-columns:auto 1fr 1fr;gap:5px 10px;align-items:center}
@@ -140,11 +138,6 @@ tr.rrow td{padding:0 3px 7px}
 .advno{width:26px;height:22px;border-radius:7px;background:var(--bg2);font-weight:800;display:grid;place-items:center;font-size:.72rem}
 .advpk{color:var(--acc);font-size:.95rem}
 .advlist small{color:var(--sub);font-size:.74rem}
-.step{display:grid;grid-template-columns:26px 1fr;gap:8px;padding:9px 0;border-top:1px solid var(--line);font-size:.8rem;line-height:1.55}
-.sn{width:24px;height:24px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.75rem}
-.chk{background:var(--bg2);border-radius:9px;padding:7px 9px;margin:5px 0;font-size:.76rem}
-.chk b{display:block}.chk span{display:block;color:var(--sub)}
-.chk em{display:block;font-style:normal;font-weight:700;color:var(--acc);margin-top:2px}
 .sheet{width:100%;border-collapse:separate;border-spacing:0 4px;font-size:.8rem}
 .sheet td{padding:4px 3px}
 .sheet .t{max-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -158,10 +151,6 @@ table.t th{font-size:.68rem;color:var(--sub);font-weight:600;text-align:right;pa
 table.t td{padding:7px 4px;border-bottom:1px solid var(--line);text-align:right}
 table.t th:first-child,table.t td:first-child{text-align:left}
 tr.best td{font-weight:800;color:var(--acc)}
-.cal{display:grid;grid-template-columns:70px 1fr 48px;gap:6px 8px;align-items:center;font-size:.75rem}
-.calbar{position:relative;height:16px;background:var(--bg2);border-radius:5px}
-.calbar i{position:absolute;top:0;bottom:0;left:0;background:var(--acc);opacity:.35;border-radius:5px}
-.calbar b{position:absolute;top:-2px;bottom:-2px;width:3px;background:var(--val);border-radius:2px}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
 .chips button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 12px;font-size:.78rem}
 .chips button.on{background:var(--acc);border-color:var(--acc);color:#fff}
@@ -170,16 +159,11 @@ input.search{width:100%;padding:9px 12px;border:1px solid var(--line);border-rad
 .status div{background:var(--bg2);border-radius:12px;padding:9px 11px}
 .status b{display:block;font-size:1rem}
 .status span{font-size:.68rem;color:var(--sub)}
-.prog{height:8px;border-radius:4px;background:var(--bg2);overflow:hidden;margin:6px 0}
-.prog i{display:block;height:100%;background:#0891b2}
 .feat{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:9px 0;border-bottom:1px solid var(--line)}
 .feat b{font-size:.85rem}.feat p{grid-column:1/-1;margin:0;font-size:.72rem;color:var(--sub)}
 .hist{list-style:none;margin:0;padding:0}
 .hist li{display:grid;grid-template-columns:auto 1fr;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:.78rem}
 .hist small{grid-column:2;color:var(--sub);font-size:.66rem}
-.track{display:flex;align-items:flex-end;gap:4px;height:80px}
-.track div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:.58rem;color:var(--sub);height:100%}
-.track i{display:block;width:100%;border-radius:4px 4px 0 0;background:var(--acc)}
 pre.log{white-space:pre-wrap;font-size:.7rem;color:var(--sub);max-height:260px;overflow:auto}
 tr.tr-x td{padding:0 4px 8px;border-bottom:1px solid var(--line)}
 .trec{display:flex;gap:4px;flex-wrap:wrap}
@@ -206,41 +190,31 @@ input.memo{width:100%;padding:9px 11px;border:1px solid var(--line);border-radiu
 .tkh{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;font-size:.8rem}
 .tkf{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:.74rem;color:var(--sub)}
 .lnk{border:0;background:none;color:var(--sub);font-size:.72rem;text-decoration:underline;padding:2px}
-.ev{border:1px solid var(--line);border-radius:12px;padding:11px;margin-top:10px}
-.evh{display:flex;align-items:center;gap:10px}
-.gr{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:1.5rem;font-weight:900;color:#fff;flex:0 0 auto}
-.gA{background:var(--ok)}.gB{background:#0891b2}.gC{background:var(--g2)}.gD{background:var(--ng)}
-.evh b{font-size:.92rem;display:block}.evh span{font-size:.74rem;color:var(--sub)}
-.evg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}
-.evg div{background:var(--bg2);border-radius:10px;padding:7px 8px}
-.evg b{display:block;font-size:.92rem}.evg span{font-size:.64rem;color:var(--sub)}
-.evl{list-style:none;margin:6px 0 0;padding:0}
-.evl li{font-size:.78rem;line-height:1.55;padding:6px 0;border-top:1px dashed var(--line);display:grid;grid-template-columns:auto 1fr;gap:6px}
-.evl em{font-style:normal;font-size:.64rem;font-weight:700;border-radius:5px;padding:1px 5px;height:fit-content;white-space:nowrap}
-.e-ng{background:#fee2e2;color:#991b1b}.e-ok{background:#dcfce7;color:#166534}.e-tip{background:#dbeafe;color:#1e40af}.e-mk{background:#cffafe;color:#155e75}
-.evb{display:flex;gap:6px;margin-top:8px}
-.evb button{flex:1;padding:8px;border-radius:9px;border:0;background:var(--accbg);color:var(--acc);font-weight:700;font-size:.76rem}
-details.evd summary{font-size:.74rem;color:var(--acc);cursor:pointer;margin-top:4px}
+.syncLine{font-size:.72rem;color:var(--sub);margin:0 0 8px}
+.syncLine.ok{color:var(--ok)}.syncLine.ng{color:var(--ng)}
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line);
   display:flex;padding:6px 2px calc(6px + env(safe-area-inset-bottom))}
 .nav button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:.6rem;color:var(--sub);padding:4px 0;white-space:nowrap}
 .nav button svg{width:22px;height:22px}
 .nav button.on{color:var(--acc);font-weight:700}
 .mask{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:40;display:none}
-.drawer{position:fixed;left:0;right:0;bottom:0;z-index:41;background:var(--card);border-radius:20px 20px 0 0;
+.drawer{position:fixed;left:0;right:0;bottom:0;z-index:41;background:var(--card);border-radius:20px 20px 0 0;max-height:90vh;overflow:auto;
   padding:8px 18px calc(20px + env(safe-area-inset-bottom));transform:translateY(105%);visibility:hidden;transition:transform .25s,visibility .25s;max-width:760px;margin:auto}
 .drawer.show{transform:none;visibility:visible}.mask.show{display:block}
 .grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:4px auto 12px}
 .field{margin:14px 0}
 .field label{font-size:.78rem;color:var(--sub);display:block;margin-bottom:6px}
-input[type=number],input[type=password]{width:100%;padding:11px 12px;font-size:1rem;border:1px solid var(--line);border-radius:12px;background:var(--bg2);color:var(--fg)}
+input[type=number],input[type=password],input[type=text]{width:100%;padding:11px 12px;font-size:1rem;border:1px solid var(--line);border-radius:12px;background:var(--bg2);color:var(--fg)}
 input.pay[type=number]{width:110px;padding:6px 8px;font-size:.85rem;border-radius:8px}
 input[type=range]{width:100%;accent-color:var(--acc)}
 .switch{display:flex;justify-content:space-between;align-items:center;font-size:.9rem}
 .btn{width:100%;padding:12px;border:0;border-radius:12px;background:var(--acc);color:#fff;font-weight:700;font-size:.95rem}
 .btn.sub{background:var(--bg2);color:var(--fg)}
+.sync{border:1px solid var(--line);border-radius:14px;padding:12px;margin:14px 0}
+.sync h4{margin:0 0 4px;font-size:.88rem}
+.sync p{font-size:.72rem;color:var(--sub);margin:0 0 8px;line-height:1.6}
 .toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--fg);color:var(--bg);
-  padding:8px 16px;border-radius:999px;font-size:.82rem;z-index:50;opacity:0;transition:opacity .2s;pointer-events:none}
+  padding:8px 16px;border-radius:999px;font-size:.82rem;z-index:50;opacity:0;transition:opacity .2s;pointer-events:none;max-width:92vw;text-align:center}
 .toast.show{opacity:1}
 #login{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(160deg,#0f172a,#1e3a8a)}
 #login .box{width:100%;max-width:340px;color:#fff;text-align:center}
@@ -293,6 +267,21 @@ input[type=range]{width:100%;accent-color:var(--acc)}
   <div class="field"><label>的中率重視 ←→ 配当妙味重視 <b id="aval"></b></label><input id="alpha" type="range" min="0" max="1" step="0.1"></div>
   <div class="field switch">詳細を最初から開く<input id="expand" type="checkbox"></div>
   <div class="field switch">モデル別の確率を表示<input id="detail" type="checkbox"></div>
+
+  <div class="sync">
+    <h4>購入記録をパソコンとスマホで共有</h4>
+    <p id="syncState" class="syncLine">未設定</p>
+    <p>購入記録をパスワードで暗号化して、GitHubのリポジトリ（userdata ブランチ）に保存します。各端末で、GitHubのトークンを一度だけ設定してください。<br>
+      トークンの作り方：GitHub → 右上のアイコン → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token。Repository access は「Only select repositories」でこのリポジトリだけを選び、Permissions の <b>Contents を「Read and write」</b>にします。</p>
+    <input id="ghTok" type="password" placeholder="GitHubのトークン（github_pat_…）" autocomplete="off">
+    <div style="height:8px"></div>
+    <button class="btn" id="ghSave">保存して今すぐ同期</button>
+    <div style="height:8px"></div>
+    <div class="row"><button class="btn sub" id="ghCopy" style="font-size:.8rem">設定コードをコピー</button><button class="btn sub" id="ghPaste" style="font-size:.8rem">設定コードを貼り付け</button></div>
+    <p style="margin:8px 0 0">スマホには、パソコンで「設定コードをコピー」したものを、メモやチャットで送って「貼り付け」ると、トークンを打ち込まずに設定できます（コードはパスワードで暗号化されています）。</p>
+    <button class="lnk" id="ghOff">この端末の同期を解除</button>
+  </div>
+
   <a class="btn sub" id="runNow" target="_blank" style="display:block;text-align:center;text-decoration:none;margin-bottom:8px">今すぐ更新を実行（GitHub）</a>
   <button class="btn sub" id="resetView">表示の設定を初期化</button>
   <div style="height:8px"></div>
@@ -306,12 +295,12 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 "use strict";
 const $ = s => document.querySelector(s);
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const toB64 = u8 => { let s = ""; for (let i = 0; i < u8.length; i += 8192) s += String.fromCharCode.apply(null, u8.subarray(i, i + 8192)); return btoa(s); };
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let D = null, COPY_TEXT = "", PW = null;
 const DEF = {view:"pred", kind:0, rkind:0, budget:1000, alpha:0, detail:false, expand:false, lg:"all", q:"", missOnly:false, tsort:"elo"};
 let S;
 try { S = Object.assign({}, DEF, JSON.parse(localStorage.getItem("toto_state") || "{}")); } catch (e) { S = Object.assign({}, DEF); }
-// 保存された設定が壊れていても動くように直す
 S.budget = Math.min(100000, Math.max(100, Math.round((+S.budget || 1000) / 100) * 100));
 S.alpha = Math.min(1, Math.max(0, +S.alpha || 0));
 S.kind = Math.max(0, Math.floor(+S.kind || 0)); S.rkind = Math.max(0, Math.floor(+S.rkind || 0));
@@ -320,24 +309,31 @@ const save = () => { try { localStorage.setItem("toto_state", JSON.stringify(S))
 const open = new Set();
 const jget = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k) || "null"); return v ?? d; } catch (e) { return d; } };
 
-// 予期しないエラーは画面に表示する（真っ白にしない）
 function showError(where, e) {
   const m = $("#main");
   if (!m) return;
-  const box = `<div class="err"><b>表示中にエラーが起きました（${esc(where)}）</b><br>この枠のスクリーンショットを送ってください。下の「表示の設定を初期化」で直ることもあります。
+  m.insertAdjacentHTML("afterbegin", `<div class="err"><b>表示中にエラーが起きました（${esc(where)}）</b><br>この枠のスクリーンショットを送ってください。
     <pre>${esc((e && (e.stack || e.message)) || String(e))}</pre>
-    <div class="row" style="margin-top:8px"><button class="btn sub" onclick="resetView()">表示の設定を初期化して再表示</button></div></div>`;
-  m.insertAdjacentHTML("afterbegin", box);
+    <div class="row" style="margin-top:8px"><button class="btn sub" onclick="resetView()">表示の設定を初期化して再表示</button></div></div>`);
 }
 window.addEventListener("error", ev => showError("ページ", ev.error || ev.message));
 window.addEventListener("unhandledrejection", ev => showError("読み込み", ev.reason));
 function resetView() { S = Object.assign({}, DEF); save(); open.clear(); DRAFT = null; render(); }
 
+// ================= 暗号化・読み込み =================
 async function decrypt(enc, pw) {
   const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
   const key = await crypto.subtle.deriveKey({name:"PBKDF2", salt:b64(enc.salt), iterations:enc.iter, hash:"SHA-256"},
     base, {name:"AES-GCM", length:256}, false, ["decrypt"]);
   return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM", iv:b64(enc.iv)}, key, b64(enc.ct))));
+}
+async function encryptJSON(obj, pw) {
+  const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
+  const key = await crypto.subtle.deriveKey({name:"PBKDF2", salt, iterations:200000, hash:"SHA-256"},
+    base, {name:"AES-GCM", length:256}, false, ["encrypt"]);
+  const ct = new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM", iv}, key, new TextEncoder().encode(JSON.stringify(obj))));
+  return {salt: toB64(salt), iv: toB64(iv), ct: toB64(ct), iter: 200000};
 }
 async function load(pw, quiet) {
   const enc = await (await fetch("data.json?t=" + Date.now(), {cache:"no-store"})).json();
@@ -353,21 +349,24 @@ async function start(pw) {
   if ($("#remember").checked) localStorage.setItem("toto_pw", pw);
   $("#login").hidden = true; $("#app").hidden = false;
   render();
+  updateSyncUI();
   fetch("config.json", {cache:"no-store"}).then(r => r.json()).then(c => {
-    if (c.repo) $("#runNow").href = `https://github.com/${c.repo}/actions/workflows/update.yml`; }).catch(() => {});
+    SYNC.repo = c.repo || null;
+    if (c.repo) $("#runNow").href = `https://github.com/${c.repo}/actions/workflows/update.yml`;
+    updateSyncUI(); syncNow(true); }).catch(() => {});
 }
 $("#go").onclick = () => { $("#lerr").textContent = "確認中…";
   start($("#pw").value).catch(() => { $("#lerr").textContent = "パスワードが違うか、データを読み込めませんでした"; }); };
 $("#pw").onkeydown = e => { if (e.key === "Enter") $("#go").click(); };
 const saved = localStorage.getItem("toto_pw");
 if (saved) start(saved).catch(() => localStorage.removeItem("toto_pw"));
-$("#reload").onclick = () => PW && load(PW).then(c => { if (!c) render(); toast(c ? "最新データに更新しました" : "すでに最新です"); }).catch(() => toast("読み込めませんでした"));
-setInterval(() => { if (PW && !document.hidden) load(PW, true).catch(() => {}); }, 5 * 60 * 1000);
-document.addEventListener("visibilitychange", () => { if (!document.hidden && PW) load(PW, true).catch(() => {}); });
+$("#reload").onclick = () => PW && Promise.all([load(PW), syncNow(false)]).then(([c]) => { if (!c) render(); toast(c ? "最新データに更新しました" : "すでに最新です"); }).catch(() => toast("読み込めませんでした"));
+setInterval(() => { if (PW && !document.hidden) { load(PW, true).catch(() => {}); syncNow(true); } }, 5 * 60 * 1000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden && PW) { load(PW, true).catch(() => {}); syncNow(true); } });
 
 const drawer = on => { $("#drawer").classList.toggle("show", on); $("#mask").classList.toggle("show", on); };
 $("#openSet").onclick = () => { $("#budget").value = S.budget; $("#alpha").value = S.alpha; $("#aval").textContent = (+S.alpha).toFixed(1);
-  $("#detail").checked = S.detail; $("#expand").checked = S.expand; drawer(true); };
+  $("#detail").checked = S.detail; $("#expand").checked = S.expand; updateSyncUI(); drawer(true); };
 $("#closeSet").onclick = $("#mask").onclick = () => drawer(false);
 $("#resetView").onclick = () => { drawer(false); resetView(); toast("表示の設定を初期化しました"); };
 $("#budget").oninput = e => { S.budget = Math.min(100000, Math.max(100, Math.round((+e.target.value || 100) / 100) * 100)); save(); render(); };
@@ -376,7 +375,130 @@ $("#detail").onchange = e => { S.detail = e.target.checked; save(); render(); };
 $("#expand").onchange = e => { S.expand = e.target.checked; save(); render(); };
 $("#logout").onclick = () => { localStorage.removeItem("toto_pw"); location.reload(); };
 document.querySelectorAll(".nav button").forEach(b => b.onclick = () => { S.view = b.dataset.v; save(); render(); scrollTo(0, 0); });
-function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("show"); setTimeout(() => el.classList.remove("show"), 1600); }
+function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("show"); setTimeout(() => el.classList.remove("show"), 2200); }
+
+// ================= 端末間の同期（GitHub の userdata ブランチに暗号化して保存） =================
+const SYNC = {repo: null, busy: false, again: false, ready: false, last: null, msg: "", cls: "", timer: null};
+const FILE = "userdata/buy.json", BRANCH = "userdata";
+const tokGet = () => localStorage.getItem("toto_gh_tok") || "";
+let DEL = jget("toto_buy_del", {}); if (typeof DEL !== "object" || !DEL || Array.isArray(DEL)) DEL = {};
+const saveDel = () => { try { localStorage.setItem("toto_buy_del", JSON.stringify(DEL)); } catch (e) {} };
+function setSyncMsg(msg, cls) {
+  SYNC.msg = msg; SYNC.cls = cls || "";
+  document.querySelectorAll(".syncLine").forEach(el => { el.textContent = msg; el.classList.remove("ok", "ng"); if (cls) el.classList.add(cls); });
+}
+function syncText() {
+  if (!tokGet()) return ["未設定（購入記録はこのブラウザにだけ保存されます。設定で共有を有効にできます）", ""];
+  if (SYNC.msg) return [SYNC.msg, SYNC.cls];
+  return ["同期の準備中…", ""];
+}
+function updateSyncUI() { const [m, c] = syncText(); setSyncMsg(m, c); }
+class GhErr extends Error { constructor(status, msg) { super(msg); this.status = status; } }
+async function gh(path, opt) {
+  const r = await fetch("https://api.github.com" + path, Object.assign({cache: "no-store"}, opt, {
+    headers: Object.assign({Authorization: "Bearer " + tokGet(), Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"}, (opt && opt.headers) || {})}));
+  let body = null; try { body = await r.json(); } catch (e) {}
+  if (!r.ok && r.status !== 404) throw new GhErr(r.status, (body && body.message) || ("HTTP " + r.status));
+  return {status: r.status, body};
+}
+async function ensureBranch() {
+  if (SYNC.ready) return;
+  const repo = SYNC.repo;
+  const b = await gh(`/repos/${repo}/branches/${BRANCH}`);
+  if (b.status === 404) {
+    const info = await gh(`/repos/${repo}`);
+    if (info.status === 404) throw new GhErr(404, "リポジトリが見つからない、またはトークンに権限がありません");
+    const def = info.body.default_branch || "main";
+    const ref = await gh(`/repos/${repo}/git/ref/heads/${def}`);
+    await gh(`/repos/${repo}/git/refs`, {method: "POST", body: JSON.stringify({ref: "refs/heads/" + BRANCH, sha: ref.body.object.sha})});
+  }
+  SYNC.ready = true;
+}
+async function ghGetStore() {
+  const r = await gh(`/repos/${SYNC.repo}/contents/${FILE}?ref=${BRANCH}`);
+  if (r.status === 404) return {sha: null, data: null};
+  const enc = JSON.parse(atob(String(r.body.content || "").replace(/\s/g, "")));
+  let data;
+  try { data = await decrypt(enc, PW); } catch (e) { throw new GhErr(0, "共有データを開けません（パスワードが違うか、データが壊れています）"); }
+  return {sha: r.body.sha, data};
+}
+async function ghPutStore(store, sha) {
+  const enc = await encryptJSON(store, PW);
+  const body = {message: "sync " + new Date().toISOString(), content: btoa(JSON.stringify(enc)), branch: BRANCH};
+  if (sha) body.sha = sha;
+  try { await gh(`/repos/${SYNC.repo}/contents/${FILE}`, {method: "PUT", body: JSON.stringify(body)}); return true; }
+  catch (e) { if (e instanceof GhErr && (e.status === 409 || e.status === 422)) return false; throw e; }
+}
+function mergeStores(remote) {
+  const map = new Map();
+  [...BUY, ...((remote && remote.items) || [])].forEach(t => {
+    if (!t || !t.id || !Array.isArray(t.picks)) return;
+    const c = map.get(t.id);
+    if (!c || (t.u || 0) > (c.u || 0)) map.set(t.id, t);
+  });
+  const del = Object.assign({}, (remote && remote.del) || {});
+  for (const k in DEL) del[k] = Math.max(del[k] || 0, DEL[k]);
+  const cutoff = Date.now() - 180 * 864e5;
+  for (const k of Object.keys(del)) { if (del[k] < cutoff) { delete del[k]; continue; }
+    const c = map.get(k); if (c && del[k] >= (c.u || 0)) map.delete(k); }
+  const items = [...map.values()].sort((a, b) => String(a.created).localeCompare(String(b.created)));
+  return {items, del};
+}
+const sig = s => JSON.stringify([(s.items || []).map(t => [t.id, t.u || 0]).sort(), Object.entries(s.del || {}).sort()]);
+async function syncNow(quiet) {
+  const tok = tokGet();
+  if (!tok || !SYNC.repo || !PW) { updateSyncUI(); return; }
+  if (SYNC.busy) { SYNC.again = true; return; }
+  SYNC.busy = true;
+  setSyncMsg("同期中…", "");
+  try {
+    await ensureBranch();
+    for (let i = 0; i < 3; i++) {
+      const r = await ghGetStore();
+      const merged = mergeStores(r.data);
+      const before = sig({items: BUY, del: DEL});
+      BUY = merged.items; DEL = merged.del; saveBuy(); saveDel();
+      const localChanged = sig({items: BUY, del: DEL}) !== before;
+      if (!r.data || sig(merged) !== sig(r.data)) { if (!(await ghPutStore(merged, r.sha))) continue; }
+      SYNC.last = Date.now();
+      setSyncMsg("同期済み " + new Date().toLocaleTimeString("ja-JP", {hour: "2-digit", minute: "2-digit"}), "ok");
+      if (localChanged) { if (S.view === "buy" || S.view === "review") render(); if (quiet) toast("ほかの端末の購入記録を反映しました"); }
+      return;
+    }
+    throw new GhErr(0, "同時に更新されたため同期できませんでした。もう一度お試しください");
+  } catch (e) {
+    console.error(e);
+    const m = e instanceof GhErr && (e.status === 401 || e.status === 403) ? "トークンが無効、または権限が足りません（Contents を Read and write にしてください）"
+      : e instanceof GhErr && e.status === 404 ? "リポジトリが見つからない、またはトークンに権限がありません"
+      : (e && e.message) || String(e);
+    SYNC.ready = false;
+    setSyncMsg("同期エラー: " + m, "ng");
+    if (!quiet) toast("同期エラー: " + m);
+  } finally {
+    SYNC.busy = false;
+    if (SYNC.again) { SYNC.again = false; scheduleSync(); }
+  }
+}
+function scheduleSync() { clearTimeout(SYNC.timer); SYNC.timer = setTimeout(() => syncNow(true), 1200); }
+function changed() { saveBuy(); scheduleSync(); }
+$("#ghSave").onclick = async () => {
+  const v = $("#ghTok").value.trim();
+  if (v) localStorage.setItem("toto_gh_tok", v);
+  if (!tokGet()) { toast("トークンを入力してください"); return; }
+  $("#ghTok").value = ""; SYNC.ready = false; await syncNow(false);
+};
+$("#ghOff").onclick = () => { if (!confirm("この端末の同期を解除しますか？（購入記録はこの端末に残ります）")) return;
+  localStorage.removeItem("toto_gh_tok"); SYNC.msg = ""; updateSyncUI(); toast("同期を解除しました"); };
+$("#ghCopy").onclick = async () => {
+  if (!tokGet() || !PW) { toast("先にトークンを設定してください"); return; }
+  const code = JSON.stringify(await encryptJSON({tok: tokGet()}, PW));
+  try { await navigator.clipboard.writeText(code); toast("設定コードをコピーしました（もう一方の端末で貼り付け）"); } catch (e) { prompt("この文字列をコピーしてください", code); }
+};
+$("#ghPaste").onclick = async () => {
+  const s = prompt("もう一方の端末でコピーした設定コードを貼り付けてください"); if (!s) return;
+  try { const o = await decrypt(JSON.parse(s.trim()), PW); if (!o.tok) throw 0; localStorage.setItem("toto_gh_tok", o.tok); SYNC.ready = false; await syncNow(false); }
+  catch (e) { toast("設定コードを読み込めませんでした（パスワードが違う可能性があります）"); }
+};
 
 // ================= 共通 =================
 const OUT3 = ["1","0","2"], OUT4 = ["0","1","2","3"];
@@ -388,7 +510,7 @@ const kindsOf = () => Array.isArray(D && D.kinds) ? D.kinds.filter(k => k && Arr
 const tabName = k => k.label || `${String(k.kind).replace("mini toto-", "mini ")}${kindsOf().filter(x => x.kind === k.kind).length > 1 ? " " + k.round : ""}`;
 function slotsOf(K) {
   if (K.kind === "totoGOAL3") return K.rows.flatMap(r => [
-    {p:P4(r.g_h), v:num3(r.v_h, 4) ? r.v_h : (num3(r.v_h,4)), m:num3(r.m_g_h,4), lab:OUT4, key:r.no + "H", r},
+    {p:P4(r.g_h), v:num3(r.v_h,4), m:num3(r.m_g_h,4), lab:OUT4, key:r.no + "H", r},
     {p:P4(r.g_a), v:num3(r.v_a,4), m:num3(r.m_g_a,4), lab:OUT4, key:r.no + "A", r}]);
   return K.rows.map(r => ({p:P3(r.p), v:num3(r.v,3), m:num3(r.m,3), lab:OUT3, key:String(r.no), r}));
 }
@@ -463,17 +585,14 @@ function recentHtml(r) {
   };
   return `<div class="rec">${col(r.home, r.rec_h, r.gs_h)}${col(r.away, r.rec_a, r.gs_a)}</div>`;
 }
-
 function header() {
   const lag = +D.lag || 0, fresh = lag <= 10 ? "var(--ok)" : lag <= 21 ? "var(--g2)" : "var(--ng)";
   $("#upd").innerHTML = `<span class="fresh" style="background:${fresh}"></span>更新 ${ago(D.updated)}${D.mode === "quick" ? "（試合日のこまめな更新）" : ""}・結果 ${esc(String(D.res_to || "").slice(5))}まで`;
 }
-
 function section(name, fn) {
   try { return fn(); } catch (e) { console.error(e);
     return `<div class="err"><b>「${esc(name)}」の表示でエラー</b>（ほかの部分は表示しています）<pre>${esc(e.stack || e.message)}</pre></div>`; }
 }
-
 function render() {
   if (!D) return;
   try { header(); } catch (e) { console.error(e); }
@@ -505,6 +624,7 @@ function render() {
   else h += section("精度・学習", modelView);
   h += `<p class="foot">確率は過去データからの推定で、的中を保証するものではありません。<br>19歳未満の方は購入できません。</p>`;
   $("#main").innerHTML = h;
+  updateSyncUI();
   try { bind(); } catch (e) { showError("操作の準備", e); }
 }
 
@@ -682,9 +802,10 @@ function sheetView(K, slots, T) {
 const BK = "toto_buy", RK = "toto_results_v3";
 try { localStorage.removeItem("toto_results"); } catch (e) {}
 let BUY = jget(BK, []); if (!Array.isArray(BUY)) BUY = [];
-BUY = BUY.filter(t => t && Array.isArray(t.picks));
+BUY = BUY.filter(t => t && t.id && Array.isArray(t.picks));
+BUY.forEach(t => { if (!t.u) t.u = Date.parse(t.created) || Date.now(); });
 let RES = jget(RK, {}); if (typeof RES !== "object" || !RES) RES = {};
-let DRAFT = null, LAST_T = null, DRAFT_EVAL = null;
+let DRAFT = null, LAST_T = null;
 const saveBuy = () => { try { localStorage.setItem(BK, JSON.stringify(BUY)); } catch (e) {} };
 const GRADES = {"toto": ["1等", "2等", "3等"], "totoGOAL3": ["1等", "2等"]};
 const labsOf = kind => kind === "totoGOAL3" ? ["0","1","2","3+"] : OUT3;
@@ -696,8 +817,7 @@ function syncResults() {
     if (!V || !V.summary || !Array.isArray(V.rows)) return;
     const key = V.summary.round + "|" + V.kind, old = RES[key] || {actual: []};
     const last = V.rows.map(r => r.date).filter(Boolean).sort().at(-1) || null;
-    RES[key] = {actual: V.rows.map((r, i) => r.actual ?? (old.actual || [])[i] ?? null),
-                fin: !!V.summary.complete, last};
+    RES[key] = {actual: V.rows.map((r, i) => r.actual ?? (old.actual || [])[i] ?? null), fin: !!V.summary.complete, last};
   });
   try { localStorage.setItem(RK, JSON.stringify(RES)); } catch (e) {}
 }
@@ -744,8 +864,9 @@ function buyView() {
   const K = KS[S.kind], slots = slotsOf(K), key = K.round + "|" + K.kind, labs = labsOf(K.kind);
   if (!DRAFT || DRAFT.key !== key || DRAFT.picks.length !== slots.length) DRAFT = {key, picks: slots.map(() => []), memo: ""};
   const units = DRAFT.picks.reduce((c, p) => c * p.length, 1), ok = DRAFT.picks.every(p => p.length);
+  const [sm, sc] = syncText();
   let h = `<div class="ktabs">` + KS.map((k, i) => `<button class="${i === S.kind ? "on" : ""}" data-k="${i}">${esc(tabName(k))}</button>`).join("") + `</div>`;
-  h += `<div class="card"><h3>第${esc(K.round)}回 ${esc(K.kind)} の購入を記録</h3>
+  h += `<div class="card"><p class="syncLine ${sc}">${esc(sm)}</p><h3>第${esc(K.round)}回 ${esc(K.kind)} の購入を記録</h3>
     <p class="desc">買った選択肢をタップします（ダブル・トリプルは複数タップ）。ボタンの小さい数字は予想確率。</p><table class="btable">` +
     slots.map((s, i) => `<tr><td style="font-weight:800;width:30px">${esc(s.key)}</td><td class="t">${esc(slotName(K, s))}</td>` +
       labs.map((l, k) => { const on = DRAFT.picks[i].includes(k);
@@ -774,19 +895,19 @@ function bindBuy() {
   const m = $("#bMemo"); if (m) m.oninput = e => { DRAFT.memo = e.target.value; };
   const rc = $("#bRec"); if (rc) rc.onclick = () => { DRAFT.picks = buildTicket(slotsOf(K), Math.floor(S.budget / 100), S.alpha).picks.map(p => [...p]); render(); };
   const cl = $("#bClr"); if (cl) cl.onclick = () => { DRAFT.picks = DRAFT.picks.map(() => []); render(); };
-  const sv = $("#bSave"); if (sv) sv.onclick = () => { const slots = slotsOf(K);
-    BUY.push({id: Date.now().toString(36) + Math.random().toString(36).slice(2, 5), round: K.round, kind: K.kind, created: new Date().toISOString(),
+  const sv = $("#bSave"); if (sv) sv.onclick = () => { const slots = slotsOf(K), now = Date.now();
+    BUY.push({id: now.toString(36) + Math.random().toString(36).slice(2, 6), round: K.round, kind: K.kind, created: new Date(now).toISOString(), u: now,
               picks: DRAFT.picks.map(p => [...p]), keys: slots.map(s => s.key), memo: DRAFT.memo || "", payout: null});
-    saveBuy(); DRAFT = null; render(); toast("記録しました"); };
+    changed(); DRAFT = null; render(); toast("記録しました"); };
   document.querySelectorAll("[data-del]").forEach(b => b.onclick = () => { if (!confirm("この購入記録を削除しますか？")) return;
-    BUY = BUY.filter(t => t.id !== b.dataset.del); saveBuy(); render(); });
+    DEL[b.dataset.del] = Date.now(); saveDel(); BUY = BUY.filter(t => t.id !== b.dataset.del); changed(); render(); });
   document.querySelectorAll("input.pay").forEach(i => i.onchange = () => { const t = BUY.find(x => x.id === i.dataset.id);
-    if (t) { t.payout = i.value === "" ? null : +i.value; saveBuy(); render(); } });
+    if (t) { t.payout = i.value === "" ? null : +i.value; t.u = Date.now(); changed(); render(); } });
   const ex = $("#bExp"); if (ex) ex.onclick = async () => { const txt = JSON.stringify(BUY);
     try { await navigator.clipboard.writeText(txt); toast("コピーしました"); } catch (e) { prompt("この文字列を保存してください", txt); } };
   const im = $("#bImp"); if (im) im.onclick = () => { const s = prompt("バックアップの文字列を貼り付けてください"); if (!s) return;
     try { const arr = JSON.parse(s), ids = new Set(BUY.map(t => t.id)); let n = 0;
-      arr.forEach(t => { if (t && t.id && Array.isArray(t.picks) && !ids.has(t.id)) { BUY.push(t); n++; } }); saveBuy(); render(); toast(`${n}件を復元しました`); }
+      arr.forEach(t => { if (t && t.id && Array.isArray(t.picks) && !ids.has(t.id)) { t.u = Date.now(); BUY.push(t); n++; } }); changed(); render(); toast(`${n}件を復元しました`); }
     catch (e) { toast("読み込めませんでした"); } };
 }
 
@@ -886,6 +1007,7 @@ function bind() {
     if (K && LAST_T) DRAFT = {key: K.round + "|" + K.kind, picks: LAST_T.picks.map(p => [...p]), memo: ""};
     S.view = "buy"; save(); render(); scrollTo(0, 0); };
   if (S.view === "buy") bindBuy();
+  if (S.view === "review") bindBuy();
   const cp = $("#copy"); if (cp) cp.onclick = async () => {
     try { await navigator.clipboard.writeText(COPY_TEXT); toast("コピーしました"); } catch (e) { toast("コピーできませんでした"); } };
 }
