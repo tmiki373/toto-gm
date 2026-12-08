@@ -8,7 +8,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: update            # 本番の更新と同時に動かない
+  group: update
   cancel-in-progress: false
 
 jobs:
@@ -17,7 +17,7 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/cache/restore@v4       # 本番の保存データを読むだけ（保存はしない）
+      - uses: actions/cache/restore@v4
         with:
           path: data
           key: totodata-${{ github.run_id }}

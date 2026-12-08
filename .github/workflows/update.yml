@@ -62,14 +62,14 @@ jobs:
           cache: pip
       - if: steps.plan.outputs.mode != 'skip'
         run: pip install -r requirements.txt
-      - name: build site
+      - name: update and build site
         if: steps.plan.outputs.mode != 'skip'
         env:
           SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
           FORCE_REFRESH: ${{ inputs.force_refresh && '1' || '0' }}
           RUN_MODE: ${{ steps.plan.outputs.mode }}
           TZ: Asia/Tokyo
-        run: python build_site.py
+        run: python updater.py
       - uses: actions/cache/save@v4
         if: always() && steps.plan.outputs.mode != 'skip'
         with:
